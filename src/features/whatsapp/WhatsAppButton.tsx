@@ -2,14 +2,17 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import WhatsAppQualificationModal from "@/features/whatsapp/WhatsAppQualificationModal";
 import { LANDING_QUALIFICATION_EVENT } from "@/features/whatsapp/landingQualification";
+import { openDirectWhatsApp } from "@/features/whatsapp/directWhatsApp";
 import whatsappLogo from "@/assets/icons/whatsapp-logo.svg";
 import type { LandingVariant } from "@/types/landing";
 
 type WhatsAppButtonProps = {
   variant?: LandingVariant;
+  // Página de anúncio: abre o WhatsApp direto, sem as perguntas antes.
+  directOrigin?: string;
 };
 
-const WhatsAppButton = ({ variant }: WhatsAppButtonProps) => {
+const WhatsAppButton = ({ variant, directOrigin }: WhatsAppButtonProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [offerVisible, setOfferVisible] = useState(false);
   const lastScrollY = useRef(0);
@@ -17,10 +20,13 @@ const WhatsAppButton = ({ variant }: WhatsAppButtonProps) => {
   const shouldAvoidOfferBanner = Boolean(variant && variant !== "troque");
 
   useEffect(() => {
-    const openQualification = () => setIsOpen(true);
+    const openQualification = () => {
+      if (directOrigin) openDirectWhatsApp(directOrigin);
+      else setIsOpen(true);
+    };
     window.addEventListener(LANDING_QUALIFICATION_EVENT, openQualification);
     return () => window.removeEventListener(LANDING_QUALIFICATION_EVENT, openQualification);
-  }, []);
+  }, [directOrigin]);
 
   useEffect(() => {
     const updateVisibility = () => {
@@ -51,10 +57,12 @@ const WhatsAppButton = ({ variant }: WhatsAppButtonProps) => {
 
   return (
     <>
-      <WhatsAppQualificationModal isOpen={isOpen} onClose={() => setIsOpen(false)} variant={variant} />
+      {!directOrigin && (
+        <WhatsAppQualificationModal isOpen={isOpen} onClose={() => setIsOpen(false)} variant={variant} />
+      )}
 
       <motion.button
-        onClick={() => setIsOpen(true)}
+        onClick={() => (directOrigin ? openDirectWhatsApp(directOrigin) : setIsOpen(true))}
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.25, delay: isOpen ? 0 : 1 }}
