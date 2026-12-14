@@ -5,7 +5,6 @@ import {
   CreditCard,
   MapPin,
   MessageSquareText,
-  Phone,
   ShieldCheck,
   Star,
   Truck,
@@ -23,8 +22,6 @@ import { WHATSAPP_PHONE } from "@/features/whatsapp/qualification";
 import { trackLead } from "@/lib/tracking";
 
 const ORIGEM = "lp-conserto-guarulhos";
-const PHONE_DISPLAY = "(11) 93064-2742";
-const PHONE_TEL = `+${WHATSAPP_PHONE}`;
 const ADDRESS = "R. Itatira, 341 - Parque Uirapuru, Guarulhos - SP";
 const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${ADDRESS}, 07230-300`)}`;
 
@@ -76,17 +73,6 @@ const WhatsAppCta = ({ label, problem, className = "" }: { label: string; proble
   </a>
 );
 
-const CallCta = ({ className = "" }: { className?: string }) => (
-  <a
-    href={`tel:${PHONE_TEL}`}
-    onClick={() => trackLead("ligacao", ORIGEM)}
-    className={`flex items-center justify-center gap-2 rounded-xl border-2 border-foreground/15 bg-white px-5 font-bold text-foreground transition-colors hover:border-primary hover:text-primary active:scale-[0.98] ${className}`}
-  >
-    <Phone className="h-5 w-5" aria-hidden="true" />
-    Ligar
-  </a>
-);
-
 const ConsertoGuarulhos = () => {
   const [showBar, setShowBar] = useState(false);
 
@@ -103,15 +89,8 @@ const ConsertoGuarulhos = () => {
       <section className="relative overflow-hidden">
         <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-8 pt-4 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-10 md:px-8 md:pb-16 md:pt-6">
           <div>
-            <div className="mb-5 flex items-center justify-between gap-3 md:mb-10">
+            <div className="mb-5 md:mb-10">
               <img src={logo} alt="TecPonto" className="h-5 w-auto md:h-6" width={156} height={18} />
-              <a
-                href={`tel:${PHONE_TEL}`}
-                onClick={() => trackLead("ligacao", ORIGEM, "topo")}
-                className="text-sm font-bold text-foreground/80 hover:text-primary"
-              >
-                {PHONE_DISPLAY}
-              </a>
             </div>
 
             <p className="mb-2 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-primary md:text-sm">
@@ -160,9 +139,8 @@ const ConsertoGuarulhos = () => {
               ))}
             </div>
 
-            <div className="mt-4 grid grid-cols-[1fr_auto] gap-2 md:mt-6 md:max-w-md">
+            <div className="mt-4 grid gap-2 md:mt-6 md:max-w-md">
               <WhatsAppCta label="Chamar no WhatsApp" className="h-14 whitespace-nowrap text-[15px] min-[390px]:text-base" />
-              <CallCta className="h-14" />
             </div>
             <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -260,7 +238,6 @@ const ConsertoGuarulhos = () => {
           <p className="mx-auto mt-2 max-w-md text-muted-foreground">Mande o modelo e o problema. A gente responde com o valor e o prazo.</p>
           <div className="mx-auto mt-6 grid max-w-md grid-cols-[1fr_auto] gap-2">
             <WhatsAppCta label="Chamar no WhatsApp" className="h-14 whitespace-nowrap text-[15px] min-[390px]:text-base" />
-            <CallCta className="h-14" />
           </div>
           <a
             href={MAPS_URL}
@@ -284,9 +261,8 @@ const ConsertoGuarulhos = () => {
           showBar ? "translate-y-0" : "translate-y-full"
         }`}
       >
-        <div className="grid grid-cols-[1fr_auto] gap-2">
+        <div className="grid gap-2">
           <WhatsAppCta label="Chamar no WhatsApp" className="h-12 whitespace-nowrap text-[15px]" />
-          <CallCta className="h-12" />
         </div>
       </div>
     </div>
