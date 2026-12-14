@@ -32,7 +32,7 @@ const AdLanding = ({ niche }: { niche: AdNicheKey }) => {
 
       <WhatsAppButton variant="repare" directOrigin={config.origem} directSubject={config.assunto} />
 
-      <LandingHeroSection variant="repare" skipIntro content={config.hero} />
+      <LandingHeroSection variant="repare" skipIntro content={config.hero} hideShards={config.hideShards} />
       <BrandCarousel />
       <StatsSection />
       <LandingServicesSection variant="repare" content={config.services} />

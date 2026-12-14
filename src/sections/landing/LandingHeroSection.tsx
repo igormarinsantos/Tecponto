@@ -137,9 +137,11 @@ type LandingHeroSectionProps = {
   skipIntro?: boolean;
   // Textos próprios (páginas de anúncio por nicho).
   content?: LandingVariantContent["hero"];
+  // Esconde os cacos de vidro (ex.: página de bateria).
+  hideShards?: boolean;
 };
 
-const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: contentOverride }: LandingHeroSectionProps) => {
+const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: contentOverride, hideShards = false }: LandingHeroSectionProps) => {
   const content = contentOverride ?? getLandingContent(variant).hero;
   const repareContainerRef = useRef<HTMLDivElement>(null);
   const troqueHandsRef = useRef<HTMLDivElement>(null);
@@ -600,7 +602,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
               >
                 {variant === "repare" ? (
                   <div ref={repareContainerRef} className="relative w-fit mx-auto select-none flex items-center justify-center">
-                    <GlassShards />
+                    {!hideShards && <GlassShards />}
                     <img 
                       src={content.image}
                       alt={content.imageAlt} 

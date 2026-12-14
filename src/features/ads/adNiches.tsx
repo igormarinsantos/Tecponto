@@ -1,5 +1,6 @@
 import { Award, BatteryCharging, Clock, FileText, MessageCircle, Shield, Smartphone, Zap } from "lucide-react";
 import { getLandingContent } from "@/content/landingContent";
+import bateriaInchada from "@/assets/repare/bateria-inchada.webp";
 import type { LandingFaqItem, LandingVariantContent } from "@/content/landingContent";
 
 // Páginas de anúncio por nicho.
@@ -16,6 +17,7 @@ export type AdNiche = {
   services: LandingVariantContent["services"];
   faq: LandingFaqItem[];
   finalCta: LandingVariantContent["finalCta"];
+  hideShards?: boolean; // tira os cacos de vidro da primeira tela
 };
 
 const base = getLandingContent("repare");
@@ -98,6 +100,7 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
     path: "/troca-de-bateria-guarulhos",
     origem: "lp-troca-de-bateria",
     assunto: "troca de bateria",
+    hideShards: true,
     hero: {
       ...base.hero,
       title: "Bateria do celular",
@@ -112,7 +115,8 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
         { icon: Shield, text: "90 Dias Garantia" },
         { icon: Zap, text: "Maioria em até 2h" },
       ],
-      imageAlt: "Celular para troca de bateria em Guarulhos",
+      image: bateriaInchada,
+      imageAlt: "Bateria de celular inchada para troca em Guarulhos",
     },
     services: {
       ...base.services,
