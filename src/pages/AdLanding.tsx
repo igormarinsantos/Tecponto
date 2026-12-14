@@ -11,6 +11,9 @@ import FinalCTASection from "@/sections/landing/FinalCTASection";
 import OfferSection from "@/sections/landing/OfferSection";
 import WhatsAppButton from "@/features/whatsapp/WhatsAppButton";
 import { adNiches, type AdNicheKey } from "@/features/ads/adNiches";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
+import { openLandingQualification } from "@/features/whatsapp/landingQualification";
+import { cta } from "@/features/whatsapp/ctaMessages";
 
 const ADDRESS = "R. Itatira, 341 - Parque Uirapuru, Guarulhos - SP";
 const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${ADDRESS}, 07230-300`)}`;
@@ -26,8 +29,16 @@ const AdLanding = ({ niche }: { niche: AdNicheKey }) => {
 
   return (
     <div className="min-h-screen">
-      <div className="absolute inset-x-0 top-0 z-30 flex justify-center px-4 pt-5 md:justify-start md:px-8 md:pt-7 lg:px-12">
-        <img src={logo} alt="TecPonto" className="h-5 w-auto md:h-6" width={156} height={18} />
+      <div className="absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-3 px-4 pt-4 md:px-8 md:pt-6 lg:px-12">
+        <img src={logo} alt="TecPonto" className="h-4 w-auto min-[390px]:h-5 md:h-6" width={156} height={18} />
+        <button
+          type="button"
+          onClick={() => openLandingQualification(cta.topoAnuncio)}
+          className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-xs font-bold uppercase text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:bg-primary/90 md:h-11 md:px-6 md:text-sm"
+        >
+          <WhatsAppIcon className="h-4 w-4 md:h-5 md:w-5" />
+          Orçamento grátis
+        </button>
       </div>
 
       <WhatsAppButton variant="repare" directOrigin={config.origem} directSubject={config.assunto} />

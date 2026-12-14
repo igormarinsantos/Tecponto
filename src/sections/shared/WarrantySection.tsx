@@ -1,3 +1,4 @@
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
@@ -46,8 +47,9 @@ const WarrantySection = ({ variant = "repare" }: WarrantySectionProps) => {
             </p>
             <button
               onClick={() => openLandingQualification(cta.garantia(variant))}
-              className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-6 py-3 rounded-full transition-all hover:scale-105 uppercase text-sm"
+              className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-6 py-3 rounded-full transition-all hover:scale-105 uppercase text-sm"
             >
+              <WhatsAppIcon className="h-5 w-5" />
               {content.buttonText}
             </button>
           </div>

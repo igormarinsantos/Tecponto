@@ -12,7 +12,7 @@ export const siteWhatsAppUrl = (cta: CtaContext) => waUrl(["Olá! Vim pelo site 
 // A mensagem diz de qual anúncio a pessoa veio e qual botão ela clicou.
 // Botões gerais (primeira tela, chamada final, botão redondo) pedem o orçamento do próprio anúncio;
 // os demais (um serviço, garantia, leva e traz, oferta) mantêm a mensagem do botão.
-const BOTOES_GERAIS = /^(hero|cta-final|servicos-final|botao-flutuante)/;
+const BOTOES_GERAIS = /^(hero|cta-final|servicos-final|botao-flutuante|topo-anuncio)/;
 
 export const directWhatsAppUrl = (assunto = "conserto", cta?: CtaContext) =>
   waUrl([

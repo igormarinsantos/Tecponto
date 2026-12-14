@@ -1,3 +1,4 @@
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -424,6 +425,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
                     onClick={() => openLandingQualification(cta.hero(variant))}
                     className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-6 md:px-8 py-5 md:py-6 text-sm md:text-base rounded-full uppercase shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 group"
                   >
+                    <WhatsAppIcon className="!size-5" />
                     <span>Solicitar Orçamento Grátis</span>
                   </Button>
                 </motion.div>
@@ -561,6 +563,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
                     onClick={() => openLandingQualification(cta.hero(variant))}
                     className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-6 md:px-8 py-5 md:py-6 text-sm md:text-base rounded-full uppercase shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 group"
                   >
+                    <WhatsAppIcon className="!size-5" />
                     <span>Solicitar Orçamento Grátis</span>
                   </Button>
                 </motion.div>

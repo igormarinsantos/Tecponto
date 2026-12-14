@@ -66,6 +66,9 @@ export const cta = {
   // Barra de oferta que aparece ao rolar
   oferta: { id: "oferta-10off", mensagem: "Quero aproveitar os 10% OFF para novos clientes." } as CtaContext,
 
+  // Botão no topo das páginas de anúncio
+  topoAnuncio: { id: "topo-anuncio", mensagem: "Quero um orçamento." } as CtaContext,
+
   // Botão verde redondo que fica no canto
   flutuante: { id: "botao-flutuante", mensagem: "Quero falar com a equipe da TecPonto." } as CtaContext,
 

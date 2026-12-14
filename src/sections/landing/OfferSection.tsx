@@ -1,3 +1,4 @@
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useRef, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -63,6 +64,7 @@ const OfferSection = () => {
             onClick={() => openLandingQualification(cta.oferta)}
             className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 font-bold text-sm md:text-sm px-3 md:px-6 h-9 md:h-10 hover:scale-105 transition-base whitespace-nowrap uppercase w-full sm:w-auto"
           >
+            <WhatsAppIcon className="!size-4 md:!size-5" />
             Aproveitar Agora
           </Button>
         </div>

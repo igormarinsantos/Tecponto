@@ -1,6 +1,6 @@
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { LandingVariant } from "@/types/landing";
 import { getLandingContent } from "@/content/landingContent";
@@ -66,8 +66,8 @@ const LandingServicesSection = ({ variant = "repare", content: contentOverride }
                     {content.ctaDescription}
                   </p>
                   <Button className="relative z-10 w-full bg-primary text-primary-foreground font-bold uppercase transition-base hover:scale-105 sm:w-auto">
+                    <WhatsAppIcon className="!size-5" />
                     {content.ctaButton}
-                    <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 </div>
               ) : (

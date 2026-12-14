@@ -1,3 +1,4 @@
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Bike, Shield, Zap } from "lucide-react";
@@ -40,6 +41,7 @@ const FinalCTASection = ({ variant = "repare", content: contentOverride }: Final
             onClick={() => openLandingQualification(cta.final(variant))}
             className="h-[52px] w-full max-w-sm rounded-full bg-primary px-6 py-5 text-sm font-bold uppercase text-primary-foreground hover:bg-primary/90 md:w-auto md:px-12 md:py-6 md:text-lg"
           >
+            <WhatsAppIcon className="!size-5" />
             {content.button}
           </Button>
 

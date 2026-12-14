@@ -1,3 +1,4 @@
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
@@ -39,8 +40,9 @@ const DeliverySection = ({ variant = "repare" }: DeliverySectionProps) => {
                 </p>
                 <button
                   onClick={() => openLandingQualification(cta.levaETraz(variant))}
-                  className="min-h-11 w-full rounded-full bg-white px-6 py-3 text-sm font-bold uppercase text-primary transition-all hover:scale-105 hover:bg-white/90 sm:w-auto"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold uppercase text-primary transition-all hover:scale-105 hover:bg-white/90 sm:w-auto"
                 >
+                  <WhatsAppIcon className="h-5 w-5" />
                   {content.buttonText}
                 </button>
               </div>
