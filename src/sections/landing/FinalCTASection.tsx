@@ -4,16 +4,18 @@ import { Bike, Shield, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { LandingVariant } from "@/types/landing";
 import { getLandingContent } from "@/content/landingContent";
+import type { LandingVariantContent } from "@/content/landingContent";
 import { openLandingQualification } from "@/features/whatsapp/landingQualification";
 
 type FinalCTASectionProps = {
   variant?: LandingVariant;
+  content?: LandingVariantContent["finalCta"];
 };
 
-const FinalCTASection = ({ variant = "repare" }: FinalCTASectionProps) => {
+const FinalCTASection = ({ variant = "repare", content: contentOverride }: FinalCTASectionProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.5 });
-  const content = getLandingContent(variant).finalCta;
+  const content = contentOverride ?? getLandingContent(variant).finalCta;
   const icons = [Zap, Shield, Bike];
 
   return (

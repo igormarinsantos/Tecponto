@@ -9,7 +9,7 @@ const Compre = lazy(() => import("@/pages/Compre"));
 const Garantia = lazy(() => import("@/pages/Garantia"));
 const FAQ = lazy(() => import("@/pages/FAQ"));
 const Contato = lazy(() => import("@/pages/Contato"));
-const ConsertoGuarulhos = lazy(() => import("@/pages/ConsertoGuarulhos"));
+const AdLanding = lazy(() => import("@/pages/AdLanding"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
 const AppRoutes = () => (
@@ -22,7 +22,11 @@ const AppRoutes = () => (
       <Route path="/garantia" element={<Garantia />} />
       <Route path="/faq" element={<FAQ />} />
       <Route path="/contato" element={<Contato />} />
-      <Route path="/conserto-celular-guarulhos" element={<ConsertoGuarulhos />} />
+      {/* Páginas de anúncio por nicho (textos em features/ads/adNiches.tsx) */}
+      <Route path="/conserto-celular-guarulhos" element={<AdLanding niche="geral" />} />
+      <Route path="/troca-de-tela-guarulhos" element={<AdLanding niche="tela" />} />
+      <Route path="/troca-de-bateria-guarulhos" element={<AdLanding niche="bateria" />} />
+      <Route path="/conserto-iphone-guarulhos" element={<AdLanding niche="iphone" />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   </Suspense>

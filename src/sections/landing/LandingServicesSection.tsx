@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { LandingVariant } from "@/types/landing";
 import { getLandingContent } from "@/content/landingContent";
-import type { LandingServiceItem } from "@/content/landingContent";
+import type { LandingServiceItem, LandingVariantContent } from "@/content/landingContent";
 import { openLandingQualification } from "@/features/whatsapp/landingQualification";
 
 type ServiceCardItem = LandingServiceItem & {
@@ -13,12 +13,13 @@ type ServiceCardItem = LandingServiceItem & {
 
 type LandingServicesSectionProps = {
   variant?: LandingVariant;
+  content?: LandingVariantContent["services"];
 };
 
-const LandingServicesSection = ({ variant = "repare" }: LandingServicesSectionProps) => {
+const LandingServicesSection = ({ variant = "repare", content: contentOverride }: LandingServicesSectionProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
-  const content = getLandingContent(variant).services;
+  const content = contentOverride ?? getLandingContent(variant).services;
   const services: ServiceCardItem[] = [
     ...content.items,
     { image: "", title: content.ctaTitle, description: "", isCTA: true },

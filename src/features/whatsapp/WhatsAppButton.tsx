@@ -10,9 +10,10 @@ type WhatsAppButtonProps = {
   variant?: LandingVariant;
   // Página de anúncio: abre o WhatsApp direto, sem as perguntas antes.
   directOrigin?: string;
+  directSubject?: string;
 };
 
-const WhatsAppButton = ({ variant, directOrigin }: WhatsAppButtonProps) => {
+const WhatsAppButton = ({ variant, directOrigin, directSubject }: WhatsAppButtonProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [offerVisible, setOfferVisible] = useState(false);
   const lastScrollY = useRef(0);
@@ -21,12 +22,12 @@ const WhatsAppButton = ({ variant, directOrigin }: WhatsAppButtonProps) => {
 
   useEffect(() => {
     const openQualification = () => {
-      if (directOrigin) openDirectWhatsApp(directOrigin);
+      if (directOrigin) openDirectWhatsApp(directOrigin, directSubject);
       else setIsOpen(true);
     };
     window.addEventListener(LANDING_QUALIFICATION_EVENT, openQualification);
     return () => window.removeEventListener(LANDING_QUALIFICATION_EVENT, openQualification);
-  }, [directOrigin]);
+  }, [directOrigin, directSubject]);
 
   useEffect(() => {
     const updateVisibility = () => {
@@ -62,7 +63,7 @@ const WhatsAppButton = ({ variant, directOrigin }: WhatsAppButtonProps) => {
       )}
 
       <motion.button
-        onClick={() => (directOrigin ? openDirectWhatsApp(directOrigin) : setIsOpen(true))}
+        onClick={() => (directOrigin ? openDirectWhatsApp(directOrigin, directSubject) : setIsOpen(true))}
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.25, delay: isOpen ? 0 : 1 }}

@@ -10,6 +10,7 @@ import customer3 from "@/assets/people/customer-3.jpg";
 import customer4 from "@/assets/people/customer-4.jpg";
 import type { LandingVariant } from "@/types/landing";
 import { getLandingContent } from "@/content/landingContent";
+import type { LandingVariantContent } from "@/content/landingContent";
 import { openLandingQualification } from "@/features/whatsapp/landingQualification";
 
 // Import glass shard PNG cutouts
@@ -134,10 +135,12 @@ type LandingHeroSectionProps = {
   variant?: LandingVariant;
   // Mostra tudo na hora, sem a animação de entrada (páginas de anúncio).
   skipIntro?: boolean;
+  // Textos próprios (páginas de anúncio por nicho).
+  content?: LandingVariantContent["hero"];
 };
 
-const LandingHeroSection = ({ variant = "repare", skipIntro = false }: LandingHeroSectionProps) => {
-  const content = getLandingContent(variant).hero;
+const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: contentOverride }: LandingHeroSectionProps) => {
+  const content = contentOverride ?? getLandingContent(variant).hero;
   const repareContainerRef = useRef<HTMLDivElement>(null);
   const troqueHandsRef = useRef<HTMLDivElement>(null);
 
@@ -155,7 +158,8 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false }: LandingHe
     let currentY = 0;
     let rAFId = 0;
     let time = 0;
-    let burstProgress = 0;
+    // Na página de anúncio o celular já começa quase no lugar, para aparecer mais rápido.
+    let burstProgress = skipIntro ? 0.7 : 0;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -238,7 +242,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false }: LandingHe
       window.removeEventListener("mousemove", handleMouseMove);
       cancelAnimationFrame(rAFId);
     };
-  }, [variant]);
+  }, [variant, skipIntro]);
 
   useEffect(() => {
     if (variant !== "troque") return;

@@ -8,15 +8,17 @@ import {
 } from "@/components/ui/accordion";
 import type { LandingVariant } from "@/types/landing";
 import { getLandingContent } from "@/content/landingContent";
+import type { LandingFaqItem } from "@/content/landingContent";
 
 type FAQSectionProps = {
   variant?: LandingVariant;
+  items?: LandingFaqItem[];
 };
 
-const FAQSection = ({ variant = "repare" }: FAQSectionProps) => {
+const FAQSection = ({ variant = "repare", items }: FAQSectionProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
-  const faqs = getLandingContent(variant).faq;
+  const faqs = items ?? getLandingContent(variant).faq;
 
   return (
     <section ref={ref} id="faq" className="py-12 md:py-20" style={{ backgroundColor: "#F0EFF5" }}>
