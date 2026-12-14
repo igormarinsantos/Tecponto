@@ -5,6 +5,7 @@ const seoByPath: Record<string, {
   title: string;
   description: string;
   keywords: string;
+  noindex?: boolean;
 }> = {
   "/": {
     title: "TecPonto | Compra, Troca e Reparo de Celular em Guarulhos",
@@ -36,6 +37,13 @@ const seoByPath: Record<string, {
     description: "Veja respostas sobre reparo de celular, troca de usado, compra de aparelhos revisados, garantia, pagamento e atendimento.",
     keywords: "FAQ TecPonto, duvidas conserto celular, duvidas troca celular, garantia celular",
   },
+  "/conserto-celular-guarulhos": {
+    title: "Conserto de Celular em Guarulhos | Pronto em até 2h | TecPonto",
+    description: "Conserto de celular em Guarulhos: tela, bateria, conector e mais. Orçamento grátis pelo WhatsApp e 90 dias de garantia.",
+    keywords: "conserto de celular Guarulhos, troca de tela Guarulhos, troca de bateria Guarulhos",
+    // Página só para anúncio: fica fora da busca orgânica para não competir com /repare.
+    noindex: true,
+  },
   "/contato": {
     title: "Contato TecPonto | Atendimento pelo WhatsApp",
     description: "Fale com a TecPonto pelo WhatsApp para comprar, trocar ou reparar seu celular em Guarulhos.",
@@ -61,6 +69,7 @@ const RouteSeo = () => {
     document.title = seo.title;
     ensureMeta("description").content = seo.description;
     ensureMeta("keywords").content = seo.keywords;
+    ensureMeta("robots").content = seo.noindex ? "noindex, follow" : "index, follow";
 
     document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute("content", seo.title);
     document.querySelector<HTMLMetaElement>('meta[property="og:description"]')?.setAttribute("content", seo.description);

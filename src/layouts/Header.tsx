@@ -4,7 +4,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, Menu, X } from "lucide-react";
 import logo from "@/assets/brand/logo-horizontal.png";
-import { SHOPEE_STORE_URL } from "@/constants/links";
+import { AD_LANDING_PATHS, SHOPEE_STORE_URL } from "@/constants/links";
 import { landingPages, navPages } from "@/features/navigation/navigation.data";
 
 
@@ -49,6 +49,8 @@ const Header = () => {
       document.body.style.overflow = previousOverflow;
     };
   }, [isMenuOpen]);
+
+  if (AD_LANDING_PATHS.includes(location.pathname)) return null;
 
   return (
     <header
