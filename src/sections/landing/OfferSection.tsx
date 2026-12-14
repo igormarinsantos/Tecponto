@@ -1,12 +1,10 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Tag, Clock } from "lucide-react";
-import { useCountdownTimer } from "@/hooks/useCountdownTimer";
+import { Tag } from "lucide-react";
 import { openLandingQualification } from "@/features/whatsapp/landingQualification";
 
 const OfferSection = () => {
-  const timeLeft = useCountdownTimer();
   const [isVisible, setIsVisible] = useState(false);
   const lastScrollY = useRef(0);
   const animationFrame = useRef<number | null>(null);
@@ -56,29 +54,6 @@ const OfferSection = () => {
               <span className="font-bold text-primary-foreground text-[11px] md:text-base whitespace-nowrap">
                 10% OFF NOVOS CLIENTES
               </span>
-            </div>
-
-            <div className="flex items-center gap-1.5 md:gap-3">
-              <div className="hidden items-center gap-1 text-primary-foreground/90 text-[10px] md:flex md:text-xs">
-                <Clock className="h-3 w-3 flex-shrink-0" />
-                <span className="hidden sm:inline whitespace-nowrap">Termina em:</span>
-              </div>
-              <div className="flex gap-1">
-                {[
-                  { value: timeLeft.hours, label: "h" },
-                  { value: timeLeft.minutes, label: "m" },
-                  { value: timeLeft.seconds, label: "s" },
-                ].map((item, index) => (
-                  <div key={index} className="flex items-baseline gap-0.5">
-                    <div className="bg-primary-foreground text-primary w-6 h-6 md:w-9 md:h-9 rounded flex items-center justify-center text-[10px] md:text-sm font-bold">
-                      {String(item.value).padStart(2, "0")}
-                    </div>
-                    <span className="text-primary-foreground/80 text-[10px] md:text-xs">
-                      {item.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
 

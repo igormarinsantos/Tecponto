@@ -2,47 +2,26 @@ import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { MapPin, Clock, Zap, CheckCircle2 } from "lucide-react";
-import handLeft from "@/assets/devices/hand-old-phone.png";
-import handRight from "@/assets/devices/hand-new-phone.png";
+import handLeft from "@/assets/devices/hand-old-phone.webp";
+import handRight from "@/assets/devices/hand-new-phone.webp";
 import customer1 from "@/assets/people/customer-1.jpg";
 import customer2 from "@/assets/people/customer-2.jpg";
 import customer3 from "@/assets/people/customer-3.jpg";
 import customer4 from "@/assets/people/customer-4.jpg";
-import { useCountdownTimer } from "@/hooks/useCountdownTimer";
 import type { LandingVariant } from "@/types/landing";
 import { getLandingContent } from "@/content/landingContent";
 import { openLandingQualification } from "@/features/whatsapp/landingQualification";
 
 // Import glass shard PNG cutouts
-import shard1 from "@/assets/repare/shard-1.png";
-import shard2 from "@/assets/repare/shard-2.png";
-import shard3 from "@/assets/repare/shard-3.png";
-import shard4 from "@/assets/repare/shard-4.png";
-import shard5 from "@/assets/repare/shard-5.png";
-import shard6 from "@/assets/repare/shard-6.png";
-import shard7 from "@/assets/repare/shard-7.png";
+import shard1 from "@/assets/repare/shard-1.webp";
+import shard2 from "@/assets/repare/shard-2.webp";
+import shard3 from "@/assets/repare/shard-3.webp";
+import shard4 from "@/assets/repare/shard-4.webp";
+import shard5 from "@/assets/repare/shard-5.webp";
+import shard6 from "@/assets/repare/shard-6.webp";
+import shard7 from "@/assets/repare/shard-7.webp";
 
 const heroCustomers = [customer1, customer2, customer3, customer4];
-
-const HeroCountdown = () => {
-  const timeLeft = useCountdownTimer();
-
-  return (
-    <div className="flex gap-0.5">
-      <span className="bg-primary-foreground text-primary w-4 h-4 md:w-5 md:h-5 rounded flex items-center justify-center text-[9px] md:text-[10px] font-bold">
-        {String(timeLeft.hours).padStart(2, "0")}
-      </span>
-      <span className="text-[10px] md:text-xs">:</span>
-      <span className="bg-primary-foreground text-primary w-4 h-4 md:w-5 md:h-5 rounded flex items-center justify-center text-[9px] md:text-[10px] font-bold">
-        {String(timeLeft.minutes).padStart(2, "0")}
-      </span>
-      <span className="text-[10px] md:text-xs">:</span>
-      <span className="bg-primary-foreground text-primary w-4 h-4 md:w-5 md:h-5 rounded flex items-center justify-center text-[9px] md:text-[10px] font-bold">
-        {String(timeLeft.seconds).padStart(2, "0")}
-      </span>
-    </div>
-  );
-};
 
 const glassShardsList = [
   {
@@ -514,8 +493,6 @@ const LandingHeroSection = ({ variant = "repare" }: LandingHeroSectionProps) => 
                   <div className="inline-flex items-center gap-1.5 md:gap-2 bg-primary text-primary-foreground px-3 py-1.5 md:px-4 md:py-2 rounded-full">
                     <Clock className="w-3 h-3" />
                     <span className="text-[10px] md:text-xs font-semibold uppercase">{content.eyebrow}</span>
-                    <span className="text-[10px] md:text-xs opacity-70">|</span>
-                    <HeroCountdown />
                   </div>
                 </motion.div>
 

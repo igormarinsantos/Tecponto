@@ -12,24 +12,24 @@ import {
 import type { LucideIcon } from "lucide-react";
 import type { LandingVariant } from "@/types/landing";
 
-import reparoPhone from "@/assets/repare/repare-hero-phone.png";
-import trocaPhone from "@/assets/devices/troca.png";
-import comprePhone from "@/assets/devices/compre.png";
-import screenRepair from "@/assets/services/screen-repair.png";
-import battery from "@/assets/services/battery.png";
-import internalRepair from "@/assets/services/internal-repair.png";
-import software from "@/assets/services/software.png";
-import speaker from "@/assets/services/speaker.png";
+import reparoPhone from "@/assets/repare/repare-hero-phone.webp";
+import trocaPhone from "@/assets/devices/troca.webp";
+import comprePhone from "@/assets/devices/compre.webp";
+import screenRepair from "@/assets/services/screen-repair.webp";
+import battery from "@/assets/services/battery.webp";
+import internalRepair from "@/assets/services/internal-repair.webp";
+import software from "@/assets/services/software.webp";
+import speaker from "@/assets/services/speaker.webp";
 import warrantyImg from "@/assets/services/warranty.png";
-import motoboyImg from "@/assets/devices/motoboy.png";
+import motoboyImg from "@/assets/devices/motoboy.webp";
 import perfectPhone from "@/assets/devices/perfect-phone.jpg";
-import troqueUsedAssessmentImg from "@/assets/devices/troque-used-assessment.png";
-import troqueUsedEntryImg from "@/assets/devices/troque-used-entry.png";
-import troquePremiumReviewedImg from "@/assets/devices/troque-premium-reviewed.png";
-import troqueTechnicalSecurityImg from "@/assets/devices/troque-technical-security.png";
-import troqueUpgradeImg from "@/assets/devices/troque-upgrade.png";
-import troquePremiumImg from "@/assets/devices/troque-premium-line.png";
-import troqueUsedValueImg from "@/assets/devices/troque-used-value.png";
+import troqueUsedAssessmentImg from "@/assets/devices/troque-used-assessment.webp";
+import troqueUsedEntryImg from "@/assets/devices/troque-used-entry.webp";
+import troquePremiumReviewedImg from "@/assets/devices/troque-premium-reviewed.webp";
+import troqueTechnicalSecurityImg from "@/assets/devices/troque-technical-security.webp";
+import troqueUpgradeImg from "@/assets/devices/troque-upgrade.webp";
+import troquePremiumImg from "@/assets/devices/troque-premium-line.webp";
+import troqueUsedValueImg from "@/assets/devices/troque-used-value.webp";
 
 export type LandingServiceItem = {
   image: string;

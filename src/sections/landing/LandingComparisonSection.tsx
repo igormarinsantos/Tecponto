@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { X, Check } from "lucide-react";
-import phoneAntes from "@/assets/devices/phone-antes.png";
+import phoneAntes from "@/assets/devices/phone-antes.webp";
 import phoneDepois from "@/assets/devices/phone-depois.png";
 import type { LandingVariant } from "@/types/landing";
 import { getLandingContent } from "@/content/landingContent";

@@ -1,6 +1,6 @@
-import perfectPhone from "@/assets/devices/compre.png";
-import motoboy from "@/assets/devices/troca.png";
-import brokenPhone from "@/assets/devices/reparo.png";
+import perfectPhone from "@/assets/devices/compre.webp";
+import motoboy from "@/assets/devices/troca.webp";
+import brokenPhone from "@/assets/devices/reparo.webp";
 import { SHOPEE_STORE_URL } from "@/constants/links";
 
 export const landingPages = [
