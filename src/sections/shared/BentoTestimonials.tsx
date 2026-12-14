@@ -17,13 +17,13 @@ import avaliacaoCamera from "@/assets/media/avaliacao-camera.mp4";
 import avaliacaoCameraCapa from "@/assets/media/avaliacao-camera.webp";
 
 const storyVideos = [
-  { title: "Troca de tela", description: "Tela quebrada resolvida", video: avaliacaoTela, poster: avaliacaoTelaCapa },
-  { title: "Rafael Martins", description: "Cliente mostrando como foi o atendimento", video: avaliacaoHomemJovem, poster: avaliacaoHomemJovemCapa },
-  { title: "Troca de bateria", description: "Bateria nova, celular durando de novo", video: avaliacaoBateria, poster: avaliacaoBateriaCapa },
-  { title: "Camila Ferreira", description: "Da conversa até a pré-avaliação", video: avaliacaoMulherJovem, poster: avaliacaoMulherJovemCapa },
-  { title: "Não ligava", description: "Celular voltou a funcionar", video: avaliacaoNaoLigava, poster: avaliacaoNaoLigavaCapa },
-  { title: "Juliana Rocha", description: "Experiência depois do conserto", video: avaliacaoMulher, poster: avaliacaoMulherCapa },
-  { title: "Câmera", description: "Câmera consertada", video: avaliacaoCamera, poster: avaliacaoCameraCapa },
+  { title: "Troca de tela", description: "Tela nova e celular como novo", video: avaliacaoTela, poster: avaliacaoTelaCapa },
+  { title: "Rafael Martins", description: "Atendimento rápido e sem enrolação", video: avaliacaoHomemJovem, poster: avaliacaoHomemJovemCapa },
+  { title: "Troca de bateria", description: "Bateria nova, dura o dia todo de novo", video: avaliacaoBateria, poster: avaliacaoBateriaCapa },
+  { title: "Camila Ferreira", description: "Orçamento pelo WhatsApp em minutos", video: avaliacaoMulherJovem, poster: avaliacaoMulherJovemCapa },
+  { title: "Não ligava", description: "Chegou desligado, saiu funcionando", video: avaliacaoNaoLigava, poster: avaliacaoNaoLigavaCapa },
+  { title: "Juliana Rocha", description: "Voltaria e indico para a família", video: avaliacaoMulher, poster: avaliacaoMulherCapa },
+  { title: "Câmera", description: "Foto nítida de novo", video: avaliacaoCamera, poster: avaliacaoCameraCapa },
 ];
 
 // A lista aparece duas vezes seguidas para o carrossel girar sem fim.
@@ -71,10 +71,10 @@ const BentoTestimonials = () => {
         className="mb-8 px-4 text-center md:mb-12"
       >
         <h2 className="mb-2 text-3xl font-bold text-foreground md:mb-4 md:text-4xl lg:text-5xl">
-          Avaliações em vídeo
+          Quem consertou, <span className="text-primary">indica.</span>
         </h2>
         <p className="text-sm text-muted-foreground md:text-xl">
-          Histórias reais de quem já foi atendido pela TecPonto
+          Mais de 2.000 clientes em Guarulhos. Dê o play e veja como foi.
         </p>
       </motion.div>
 
