@@ -1,21 +1,25 @@
-import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
-import WhatsAppQualificationModal from "@/features/whatsapp/WhatsAppQualificationModal";
+import { motion } from "framer-motion";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { LANDING_QUALIFICATION_EVENT, openLandingQualification } from "@/features/whatsapp/landingQualification";
 import { cta, type CtaContext } from "@/features/whatsapp/ctaMessages";
 import { openDirectWhatsApp } from "@/features/whatsapp/directWhatsApp";
 import whatsappLogo from "@/assets/icons/whatsapp-logo.svg";
 import type { LandingVariant } from "@/types/landing";
 
+// As perguntas só baixam quando alguém clica pela primeira vez (a página de anúncio nunca usa).
+const WhatsAppQualificationModal = lazy(() => import("@/features/whatsapp/WhatsAppQualificationModal"));
+
 type WhatsAppButtonProps = {
   variant?: LandingVariant;
   // Página de anúncio: abre o WhatsApp direto, sem as perguntas antes.
-  directOrigin?: string;
-  directSubject?: string;
+  direct?: { origem: string; assunto: string };
 };
 
-const WhatsAppButton = ({ variant, directOrigin, directSubject }: WhatsAppButtonProps) => {
+const WhatsAppButton = ({ variant, direct }: WhatsAppButtonProps) => {
+  const directOrigem = direct?.origem;
+  const directAssunto = direct?.assunto;
   const [isOpen, setIsOpen] = useState(false);
+  const [modalLoaded, setModalLoaded] = useState(false);
   const [ctaContext, setCtaContext] = useState<CtaContext>(cta.flutuante);
   const [offerVisible, setOfferVisible] = useState(false);
   const lastScrollY = useRef(0);
@@ -25,16 +29,17 @@ const WhatsAppButton = ({ variant, directOrigin, directSubject }: WhatsAppButton
   useEffect(() => {
     const openQualification = (event: Event) => {
       const clicked = (event as CustomEvent<CtaContext | undefined>).detail ?? cta.flutuante;
-      if (directOrigin) {
-        openDirectWhatsApp(directOrigin, directSubject, clicked);
+      if (directOrigem) {
+        openDirectWhatsApp(directOrigem, directAssunto, clicked);
         return;
       }
       setCtaContext(clicked);
+      setModalLoaded(true);
       setIsOpen(true);
     };
     window.addEventListener(LANDING_QUALIFICATION_EVENT, openQualification);
     return () => window.removeEventListener(LANDING_QUALIFICATION_EVENT, openQualification);
-  }, [directOrigin, directSubject]);
+  }, [directOrigem, directAssunto]);
 
   useEffect(() => {
     const updateVisibility = () => {
@@ -65,8 +70,10 @@ const WhatsAppButton = ({ variant, directOrigin, directSubject }: WhatsAppButton
 
   return (
     <>
-      {!directOrigin && (
-        <WhatsAppQualificationModal isOpen={isOpen} onClose={() => setIsOpen(false)} variant={variant} cta={ctaContext} />
+      {modalLoaded && (
+        <Suspense fallback={null}>
+          <WhatsAppQualificationModal isOpen={isOpen} onClose={() => setIsOpen(false)} variant={variant} cta={ctaContext} />
+        </Suspense>
       )}
 
       <motion.button

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import Footer from "@/layouts/Footer";
 import WhatsAppButton from "@/features/whatsapp/WhatsAppButton";
 import WhatsAppQualificationModal from "@/features/whatsapp/WhatsAppQualificationModal";
-import { cta, type CtaContext } from "@/features/whatsapp/ctaMessages";
+import { cta } from "@/features/whatsapp/ctaMessages";
 import type { LandingVariant } from "@/types/landing";
 import brokenPhone from "@/assets/devices/reparo.webp";
 import perfectPhone from "@/assets/devices/compre.webp";
@@ -138,7 +138,6 @@ const AnimatedCounter = ({ end, duration = 1200, suffix = "", decimals = 0 }: { 
 const Home = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalVariant, setModalVariant] = useState<LandingVariant | undefined>(undefined);
-  const [modalCta, setModalCta] = useState<CtaContext | undefined>(undefined);
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [heroCycle, setHeroCycle] = useState(0);
   const currentHeroMode = heroModes[currentWordIndex];
@@ -160,7 +159,6 @@ const Home = () => {
 
   const openModal = (variant?: LandingVariant) => {
     setModalVariant(variant);
-    setModalCta(variant ? cta.homeHero(variant) : undefined);
     setIsModalOpen(true);
   };
 
@@ -184,7 +182,7 @@ const Home = () => {
   return (
     <main className="min-h-screen bg-background">
       <WhatsAppButton />
-      <WhatsAppQualificationModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} variant={modalVariant} cta={modalCta} />
+      <WhatsAppQualificationModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} variant={modalVariant} cta={modalVariant && cta.homeHero(modalVariant)} />
       
       <section
         className="relative m-[10px] flex min-h-[calc(100svh-20px)] items-start overflow-hidden rounded-[24px] bg-[#FF4B00] md:min-h-[calc(100dvh-20px)] md:items-center md:rounded-[30px] md:py-20"

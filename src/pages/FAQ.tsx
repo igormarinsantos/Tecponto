@@ -9,8 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import WhatsAppButton from "@/features/whatsapp/WhatsAppButton";
 import { cta } from "@/features/whatsapp/ctaMessages";
-import { siteWhatsAppUrl } from "@/features/whatsapp/directWhatsApp";
-import { trackLead } from "@/lib/tracking";
+import { siteWhatsAppLink } from "@/features/whatsapp/directWhatsApp";
 import Footer from "@/layouts/Footer";
 import { getLandingContent } from "@/content/landingContent";
 import type { LandingVariant } from "@/types/landing";
@@ -186,7 +185,7 @@ const FAQ = () => {
             </p>
           </div>
           <Button asChild size="lg" className="h-14 shrink-0 rounded-lg px-7 font-bold uppercase">
-            <a href={siteWhatsAppUrl(cta.faq)} onClick={() => trackLead("whatsapp", "site", cta.faq.id)} target="_blank" rel="noopener noreferrer">
+            <a {...siteWhatsAppLink(cta.faq)} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="mr-2 h-5 w-5" />
               Chamar no WhatsApp
               <ArrowRight className="ml-2 h-4 w-4" />

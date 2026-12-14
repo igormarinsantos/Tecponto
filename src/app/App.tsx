@@ -7,8 +7,12 @@ import { BrowserRouter, useLocation } from "react-router-dom";
 import Header from "@/layouts/Header";
 import AppRoutes from "./routes";
 import RouteSeo from "./RouteSeo";
+import { isAdPage } from "@/features/ads/adPages";
 
 const queryClient = new QueryClient();
+
+// Páginas de anúncio não mostram o menu do site, para a pessoa focar em chamar.
+const SiteHeader = () => (isAdPage(useLocation().pathname) ? null : <Header />);
 
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
@@ -29,7 +33,7 @@ const App = () => (
       <BrowserRouter>
         <ScrollToTop />
         <RouteSeo />
-        <Header />
+        <SiteHeader />
         <AppRoutes />
       </BrowserRouter>
     </TooltipProvider>

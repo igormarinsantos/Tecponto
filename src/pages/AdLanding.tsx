@@ -10,13 +10,12 @@ import FAQSection from "@/sections/shared/FAQSection";
 import FinalCTASection from "@/sections/landing/FinalCTASection";
 import OfferSection from "@/sections/landing/OfferSection";
 import WhatsAppButton from "@/features/whatsapp/WhatsAppButton";
-import { adNiches, type AdNicheKey } from "@/features/ads/adNiches";
+import { adNiches } from "@/features/ads/adNiches";
+import type { AdNicheKey } from "@/features/ads/adPages";
+import { STORE_MAPS_URL, STORE_STREET } from "@/constants/links";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { openLandingQualification } from "@/features/whatsapp/landingQualification";
 import { cta } from "@/features/whatsapp/ctaMessages";
-
-const ADDRESS = "R. Itatira, 341 - Parque Uirapuru, Guarulhos - SP";
-const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${ADDRESS}, 07230-300`)}`;
 
 // Página de anúncio do Google.
 // Usa o mesmo visual da página Repare, mas:
@@ -41,7 +40,7 @@ const AdLanding = ({ niche }: { niche: AdNicheKey }) => {
         </button>
       </div>
 
-      <WhatsAppButton variant="repare" directOrigin={config.origem} directSubject={config.assunto} />
+      <WhatsAppButton variant="repare" direct={config} />
 
       <LandingHeroSection variant="repare" skipIntro content={config.hero} hideShards={config.hideShards} />
       <BrandCarousel />
@@ -54,8 +53,8 @@ const AdLanding = ({ niche }: { niche: AdNicheKey }) => {
       <FinalCTASection variant="repare" content={config.finalCta} />
 
       <footer className="border-t border-border bg-background pb-28 pt-6 text-center text-xs text-muted-foreground md:pb-8">
-        <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-primary">
-          {ADDRESS}
+        <a href={STORE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-primary">
+          {STORE_STREET}
         </a>
         <p className="mt-1">© {new Date().getFullYear()} TecPonto</p>
       </footer>

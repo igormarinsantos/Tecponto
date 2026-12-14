@@ -1,16 +1,14 @@
 import { Award, BatteryCharging, Clock, FileText, MessageCircle, Shield, Smartphone, Zap } from "lucide-react";
 import { getLandingContent } from "@/content/landingContent";
 import bateriaInchada from "@/assets/repare/bateria-inchada.webp";
+import type { AdNicheKey } from "@/features/ads/adPages";
 import type { LandingFaqItem, LandingVariantContent } from "@/content/landingContent";
 
 // Páginas de anúncio por nicho.
 // Todas usam o visual da página Repare; aqui ficam só os textos de cada uma.
-// Para criar um nicho novo: copie um bloco, troque os textos e adicione o endereço em routes.tsx.
-
-export type AdNicheKey = "geral" | "tela" | "bateria" | "iphone";
+// Para criar um nicho novo: adicione o endereço e o título do Google em adPages.ts e copie um bloco aqui.
 
 export type AdNiche = {
-  path: string;
   origem: string; // nome que aparece na medição de anúncios
   assunto: string; // entra na mensagem do WhatsApp: "Vim pelo anúncio de ..."
   hero: LandingVariantContent["hero"];
@@ -32,7 +30,6 @@ const strong = (text: string) => <span className="font-bold text-foreground">{te
 
 export const adNiches: Record<AdNicheKey, AdNiche> = {
   geral: {
-    path: "/conserto-celular-guarulhos",
     origem: "lp-conserto-guarulhos",
     assunto: "conserto",
     hero: base.hero,
@@ -42,7 +39,6 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
   },
 
   tela: {
-    path: "/troca-de-tela-guarulhos",
     origem: "lp-troca-de-tela",
     assunto: "troca de tela",
     hero: {
@@ -97,7 +93,6 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
   },
 
   bateria: {
-    path: "/troca-de-bateria-guarulhos",
     origem: "lp-troca-de-bateria",
     assunto: "troca de bateria",
     hideShards: true,
@@ -154,7 +149,6 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
   },
 
   iphone: {
-    path: "/conserto-iphone-guarulhos",
     origem: "lp-conserto-iphone",
     assunto: "conserto de iPhone",
     hero: {
@@ -208,5 +202,3 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
     },
   },
 };
-
-export const adNicheByPath = (path: string) => Object.values(adNiches).find((niche) => niche.path === path);

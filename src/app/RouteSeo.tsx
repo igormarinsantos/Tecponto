@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { adPages } from "@/features/ads/adPages";
 
 const seoByPath: Record<string, {
   title: string;
@@ -55,33 +56,15 @@ const ensureMeta = (name: string) => {
 };
 
 // Páginas de anúncio: ficam fora da busca orgânica para não competir com as páginas do site.
-const adSeo: Record<string, { title: string; description: string }> = {
-  "/conserto-celular-guarulhos": {
-    title: "Conserto de Celular em Guarulhos | Pronto em até 2h | TecPonto",
-    description: "Conserto de celular em Guarulhos: tela, bateria, conector e mais. Orçamento grátis pelo WhatsApp e 90 dias de garantia.",
-  },
-  "/troca-de-tela-guarulhos": {
-    title: "Troca de Tela de Celular em Guarulhos | TecPonto",
-    description: "Troca de tela de celular em Guarulhos com orçamento grátis pelo WhatsApp e 90 dias de garantia.",
-  },
-  "/troca-de-bateria-guarulhos": {
-    title: "Troca de Bateria de Celular em Guarulhos | TecPonto",
-    description: "Troca de bateria de celular em Guarulhos: bateria nova, teste de funcionamento e 90 dias de garantia.",
-  },
-  "/conserto-iphone-guarulhos": {
-    title: "Conserto de iPhone em Guarulhos | TecPonto",
-    description: "Conserto de iPhone em Guarulhos: tela, bateria, conector e mais. Orçamento grátis e 90 dias de garantia.",
-  },
-};
-for (const [path, seo] of Object.entries(adSeo)) {
-  seoByPath[path] = { ...seo, keywords: "", noindex: true };
-}
+const adSeoByPath = Object.fromEntries(
+  Object.values(adPages).map(({ path, title, description }) => [path, { title, description, keywords: "", noindex: true }]),
+);
 
 const RouteSeo = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const seo = seoByPath[pathname] ?? seoByPath["/"];
+    const seo = seoByPath[pathname] ?? adSeoByPath[pathname] ?? seoByPath["/"];
     document.title = seo.title;
     ensureMeta("description").content = seo.description;
     ensureMeta("keywords").content = seo.keywords;

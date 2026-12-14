@@ -1,7 +1,7 @@
 import type { LandingVariant } from "@/types/landing";
 import type { CtaContext } from "@/features/whatsapp/ctaMessages";
+import { SITE_GREETING, whatsAppUrl } from "@/features/whatsapp/whatsAppUrl";
 
-export const WHATSAPP_PHONE = "5511930642742";
 
 export type QualificationValues = Record<string, string>;
 
@@ -122,7 +122,7 @@ export const buildQualificationMessage = (
 ) => {
   const flow = qualificationFlow[variant];
   const lines = [
-    "Olá! Vim pelo site da TecPonto.",
+    SITE_GREETING,
     ...(ctaContext ? [ctaContext.mensagem] : []),
     `Modalidade: ${flow.title}`,
     "",
@@ -133,4 +133,4 @@ export const buildQualificationMessage = (
 };
 
 export const buildWhatsAppUrl = (variant: LandingVariant, values: QualificationValues, ctaContext?: CtaContext) =>
-  `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(buildQualificationMessage(variant, values, ctaContext))}`;
+  whatsAppUrl([buildQualificationMessage(variant, values, ctaContext)]);

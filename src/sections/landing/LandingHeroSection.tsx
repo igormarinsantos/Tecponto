@@ -144,6 +144,8 @@ type LandingHeroSectionProps = {
 };
 
 const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: contentOverride, hideShards = false }: LandingHeroSectionProps) => {
+  // Na página de anúncio a primeira tela aparece na hora, sem animação de entrada.
+  const intro = <T,>(from: T) => (skipIntro ? false : from);
   const content = contentOverride ?? getLandingContent(variant).hero;
   const repareContainerRef = useRef<HTMLDivElement>(null);
   const troqueHandsRef = useRef<HTMLDivElement>(null);
@@ -315,7 +317,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
             <motion.img
               src={handLeft}
               alt="Mão entregando celular antigo"
-              initial={skipIntro ? false : { opacity: 0, x: -100 }}
+              initial={intro({ opacity: 0, x: -100 })}
               animate={{ opacity: 1, x: 0, y: [0, -10, 0], rotate: [-1.5, 0.5, -1.5] }}
               transition={{
                 opacity: { duration: 0.8, delay: 0.4 },
@@ -334,7 +336,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
             <motion.img
               src={handRight}
               alt="Mão recebendo celular novo"
-              initial={skipIntro ? false : { opacity: 0, x: 100 }}
+              initial={intro({ opacity: 0, x: 100 })}
               animate={{ opacity: 1, x: 0, y: [0, 10, 0], rotate: [1.5, -0.5, 1.5] }}
               transition={{
                 opacity: { duration: 0.8, delay: 0.4 },
@@ -358,7 +360,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
               <div className="flex flex-col items-center text-center max-w-4xl mx-auto relative z-20">
                 {/* Badges Row */}
                 <motion.div
-                  initial={skipIntro ? false : { opacity: 0, y: -20 }}
+                  initial={intro({ opacity: 0, y: -20 })}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6 }}
                   className="flex flex-wrap items-center gap-2 md:gap-3 mb-4 md:mb-6 justify-center"
@@ -371,7 +373,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
 
                 {/* Main Heading */}
                 <motion.h1
-                  initial={skipIntro ? false : { opacity: 0, y: 30 }}
+                  initial={intro({ opacity: 0, y: 30 })}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
                   className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-foreground mb-3 md:mb-4 leading-tight tracking-tight"
@@ -384,7 +386,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
 
                 {/* Description */}
                 <motion.p
-                  initial={skipIntro ? false : { opacity: 0, y: 30 }}
+                  initial={intro({ opacity: 0, y: 30 })}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.4 }}
                   className="text-sm md:text-base lg:text-lg text-muted-foreground mb-4 md:mb-6 max-w-2xl"
@@ -394,7 +396,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
 
                 {/* Feature Pills */}
                 <motion.div
-                  initial={skipIntro ? false : { opacity: 0, y: 20 }}
+                  initial={intro({ opacity: 0, y: 20 })}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.5 }}
                   className="flex flex-wrap gap-2 md:gap-3 mb-5 md:mb-6 justify-center"
@@ -402,7 +404,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
                   {content.features.map((feature, index) => (
                     <motion.div
                       key={feature.text}
-                      initial={skipIntro ? false : { opacity: 0, scale: 0.8 }}
+                      initial={intro({ opacity: 0, scale: 0.8 })}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.4, delay: 0.6 + index * 0.1 }}
                       className="flex items-center gap-1.5 bg-card/60 backdrop-blur-sm px-3 py-1.5 rounded-full border border-border/30"
@@ -415,7 +417,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
 
                 {/* CTA Button */}
                 <motion.div
-                  initial={skipIntro ? false : { opacity: 0, y: 30 }}
+                  initial={intro({ opacity: 0, y: 30 })}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.7 }}
                   className="mb-5 md:mb-6"
@@ -432,7 +434,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
 
                 {/* Mobile/Tablet image showcase (hidden on desktop) */}
                 <motion.div
-                  initial={skipIntro ? false : { opacity: 0, scale: 0.95 }}
+                  initial={intro({ opacity: 0, scale: 0.95 })}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.8, delay: 0.8 }}
                   className="w-screen max-w-none aspect-[1.6] relative my-4 flex items-center justify-center lg:hidden overflow-visible select-none"
@@ -457,7 +459,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
 
                 {/* Social Proof */}
                 <motion.div
-                  initial={skipIntro ? false : { opacity: 0 }}
+                  initial={intro({ opacity: 0 })}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.8, delay: 0.9 }}
                   className="flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4"
@@ -491,7 +493,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
               <div className="flex flex-col items-center lg:items-start text-center lg:text-left order-2 lg:order-1">
                 {/* Badges Row */}
                 <motion.div
-                  initial={skipIntro ? false : { opacity: 0, y: -20 }}
+                  initial={intro({ opacity: 0, y: -20 })}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6 }}
                   className="flex flex-wrap items-center gap-2 md:gap-3 mb-4 md:mb-6 justify-center lg:justify-start"
@@ -509,7 +511,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
 
                 {/* Main Heading */}
                 <motion.h1
-                  initial={skipIntro ? false : { opacity: 0, y: 30 }}
+                  initial={intro({ opacity: 0, y: 30 })}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
                   className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-foreground mb-3 md:mb-4 leading-tight tracking-tight"
@@ -522,7 +524,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
 
                 {/* Description */}
                 <motion.p
-                  initial={skipIntro ? false : { opacity: 0, y: 30 }}
+                  initial={intro({ opacity: 0, y: 30 })}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.4 }}
                   className="text-sm md:text-base lg:text-lg text-muted-foreground mb-4 md:mb-6 max-w-2xl"
@@ -532,7 +534,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
 
                 {/* Feature Pills */}
                 <motion.div
-                  initial={skipIntro ? false : { opacity: 0, y: 20 }}
+                  initial={intro({ opacity: 0, y: 20 })}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.5 }}
                   className="flex flex-wrap gap-2 md:gap-3 mb-5 md:mb-6 justify-center lg:justify-start"
@@ -540,7 +542,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
                   {content.features.map((feature, index) => (
                     <motion.div
                       key={feature.text}
-                      initial={skipIntro ? false : { opacity: 0, scale: 0.8 }}
+                      initial={intro({ opacity: 0, scale: 0.8 })}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.4, delay: 0.6 + index * 0.1 }}
                       className="flex items-center gap-1.5 bg-card/60 backdrop-blur-sm px-3 py-1.5 rounded-full border border-border/30"
@@ -553,7 +555,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
 
                 {/* CTA Button */}
                 <motion.div
-                  initial={skipIntro ? false : { opacity: 0, y: 30 }}
+                  initial={intro({ opacity: 0, y: 30 })}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.7 }}
                   className="mb-5 md:mb-6"
@@ -570,7 +572,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
 
                 {/* Social Proof */}
                 <motion.div
-                  initial={skipIntro ? false : { opacity: 0 }}
+                  initial={intro({ opacity: 0 })}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.8, delay: 0.9 }}
                   className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 md:gap-4"
@@ -599,7 +601,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
 
               {/* Right Column - Phone Image */}
               <motion.div
-                initial={skipIntro ? false : { opacity: 0, scale: 0.9 }}
+                initial={intro({ opacity: 0, scale: 0.9 })}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8, delay: 0.5 }}
                 className={`order-1 lg:order-2 flex justify-center relative ${variant === "repare" ? "lg:justify-center" : "lg:justify-end"}`}
