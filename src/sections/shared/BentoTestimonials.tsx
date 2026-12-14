@@ -1,27 +1,33 @@
 import { motion, useInView } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 import { useRef, useState } from "react";
+import avaliacaoTela from "@/assets/media/avaliacao-tela.mp4";
+import avaliacaoTelaCapa from "@/assets/media/avaliacao-tela.webp";
 import avaliacaoHomemJovem from "@/assets/media/avaliacao-homem-jovem.mp4";
+import avaliacaoHomemJovemCapa from "@/assets/media/avaliacao-homem-jovem.webp";
+import avaliacaoBateria from "@/assets/media/avaliacao-bateria.mp4";
+import avaliacaoBateriaCapa from "@/assets/media/avaliacao-bateria.webp";
 import avaliacaoMulherJovem from "@/assets/media/avaliacao-mulher-jovem.mp4";
+import avaliacaoMulherJovemCapa from "@/assets/media/avaliacao-mulher-jovem.webp";
+import avaliacaoNaoLigava from "@/assets/media/avaliacao-nao-ligava.mp4";
+import avaliacaoNaoLigavaCapa from "@/assets/media/avaliacao-nao-ligava.webp";
 import avaliacaoMulher from "@/assets/media/avaliacao-mulher.mp4";
+import avaliacaoMulherCapa from "@/assets/media/avaliacao-mulher.webp";
+import avaliacaoCamera from "@/assets/media/avaliacao-camera.mp4";
+import avaliacaoCameraCapa from "@/assets/media/avaliacao-camera.webp";
 
 const storyVideos = [
-  {
-    title: "Rafael Martins",
-    description: "Cliente mostrando como foi o atendimento",
-    video: avaliacaoHomemJovem,
-  },
-  {
-    title: "Camila Ferreira",
-    description: "Da conversa até a pré-avaliação",
-    video: avaliacaoMulherJovem,
-  },
-  {
-    title: "Juliana Rocha",
-    description: "Experiência depois do conserto",
-    video: avaliacaoMulher,
-  },
+  { title: "Troca de tela", description: "Tela quebrada resolvida", video: avaliacaoTela, poster: avaliacaoTelaCapa },
+  { title: "Rafael Martins", description: "Cliente mostrando como foi o atendimento", video: avaliacaoHomemJovem, poster: avaliacaoHomemJovemCapa },
+  { title: "Troca de bateria", description: "Bateria nova, celular durando de novo", video: avaliacaoBateria, poster: avaliacaoBateriaCapa },
+  { title: "Camila Ferreira", description: "Da conversa até a pré-avaliação", video: avaliacaoMulherJovem, poster: avaliacaoMulherJovemCapa },
+  { title: "Não ligava", description: "Celular voltou a funcionar", video: avaliacaoNaoLigava, poster: avaliacaoNaoLigavaCapa },
+  { title: "Juliana Rocha", description: "Experiência depois do conserto", video: avaliacaoMulher, poster: avaliacaoMulherCapa },
+  { title: "Câmera", description: "Câmera consertada", video: avaliacaoCamera, poster: avaliacaoCameraCapa },
 ];
+
+// A lista aparece duas vezes seguidas para o carrossel girar sem fim.
+const loopVideos = [...storyVideos, ...storyVideos];
 
 const BentoTestimonials = () => {
   const ref = useRef(null);
@@ -33,11 +39,15 @@ const BentoTestimonials = () => {
   const playVideo = (index: number) => {
     const video = videoRefs.current[index];
     if (!video) return;
-
     video.muted = audioIndex !== index;
     video.play().catch(() => undefined);
   };
 
+  const stopVideo = (index: number) => {
+    if (audioIndex !== index) videoRefs.current[index]?.pause();
+  };
+
+  // Um toque liga o som daquele vídeo (e para o carrossel); outro toque desliga.
   const toggleAudio = (index: number) => {
     const nextAudioIndex = audioIndex === index ? -1 : index;
     setAudioIndex(nextAudioIndex);
@@ -45,43 +55,53 @@ const BentoTestimonials = () => {
     videoRefs.current.forEach((video, videoIndex) => {
       if (!video) return;
       video.muted = videoIndex !== nextAudioIndex;
-      if (videoIndex === index) video.play().catch(() => undefined);
+      if (videoIndex === nextAudioIndex) video.play().catch(() => undefined);
+      else video.pause();
     });
   };
 
-  return (
-    <section ref={ref} id="testimonials" className="bg-background py-12 md:py-20">
-      <div className="w-full px-4 md:px-8 lg:px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="mb-8 text-center md:mb-12"
-        >
-          <h2 className="mb-2 text-3xl font-bold text-foreground md:mb-4 md:text-4xl lg:text-5xl">
-            Avaliações em vídeo
-          </h2>
-          <p className="text-sm text-muted-foreground md:text-xl">
-            Histórias reais de quem já foi atendido pela TecPonto
-          </p>
-        </motion.div>
+  const paused = hoveredIndex >= 0 || audioIndex >= 0;
 
-        <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:w-full md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
-          {storyVideos.map((story, index) => (
-            <motion.article
-              key={story.title}
-              initial={{ opacity: 0, y: 24 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+  return (
+    <section ref={ref} id="testimonials" className="overflow-hidden bg-background py-12 md:py-20">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={isInView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.6 }}
+        className="mb-8 px-4 text-center md:mb-12"
+      >
+        <h2 className="mb-2 text-3xl font-bold text-foreground md:mb-4 md:text-4xl lg:text-5xl">
+          Avaliações em vídeo
+        </h2>
+        <p className="text-sm text-muted-foreground md:text-xl">
+          Histórias reais de quem já foi atendido pela TecPonto
+        </p>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={isInView ? { opacity: 1 } : {}}
+        transition={{ duration: 0.6, delay: 0.2 }}
+        className="[mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-x-auto"
+      >
+        <div
+          className="flex w-max animate-marquee gap-4 motion-reduce:animate-none md:gap-6"
+          style={{ animationPlayState: paused ? "paused" : "running" }}
+        >
+          {loopVideos.map((story, index) => (
+            <article
+              key={index}
+              aria-hidden={index >= storyVideos.length || undefined}
               onMouseEnter={() => {
                 setHoveredIndex(index);
                 playVideo(index);
               }}
               onMouseLeave={() => {
                 setHoveredIndex(-1);
+                stopVideo(index);
               }}
               onClick={() => toggleAudio(index)}
-              className="group relative aspect-[9/16] w-[76vw] max-w-[300px] shrink-0 snap-center cursor-pointer overflow-hidden rounded-2xl border border-border bg-[#25292D] shadow-strong sm:w-[58vw] md:w-full md:max-w-none"
+              className="group relative aspect-[9/16] w-[200px] shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-border bg-[#25292D] shadow-strong md:w-[260px]"
             >
               <video
                 ref={(node) => {
@@ -91,7 +111,8 @@ const BentoTestimonials = () => {
                 loop
                 muted={audioIndex !== index}
                 playsInline
-                preload="metadata"
+                preload="none"
+                poster={story.poster}
                 disablePictureInPicture
                 onContextMenu={(event) => event.preventDefault()}
               >
@@ -99,45 +120,39 @@ const BentoTestimonials = () => {
                 Seu navegador não suporta vídeo.
               </video>
 
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-5 text-white">
-                <h3 className="text-lg font-bold leading-tight">{story.title}</h3>
-                <p className="mt-1 text-sm text-white/75">{story.description}</p>
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-4 text-white">
+                <h3 className="text-base font-bold leading-tight md:text-lg">{story.title}</h3>
+                <p className="mt-1 text-xs text-white/75 md:text-sm">{story.description}</p>
               </div>
 
               <button
                 type="button"
-                aria-label={audioIndex === index ? `Mutar video de ${story.title}` : `Ativar audio do video de ${story.title}`}
+                tabIndex={index >= storyVideos.length ? -1 : undefined}
+                aria-label={audioIndex === index ? `Mutar vídeo: ${story.title}` : `Ativar áudio do vídeo: ${story.title}`}
                 aria-pressed={audioIndex === index}
                 onClick={(event) => {
                   event.stopPropagation();
                   toggleAudio(index);
                 }}
-                className={`absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center rounded-full shadow-strong transition-all duration-200 md:hidden ${
-                  audioIndex === index
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-white text-[#25292D]"
+                className={`absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full shadow-strong transition-all duration-200 md:hidden ${
+                  audioIndex === index ? "bg-primary text-primary-foreground" : "bg-white text-[#25292D]"
                 }`}
               >
                 {audioIndex === index ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
               </button>
 
               <div
-                className={`pointer-events-none absolute z-10 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-[11px] font-black uppercase tracking-wide text-[#25292D] shadow-strong transition-all duration-300 ease-out md:flex ${
+                className={`pointer-events-none absolute left-1/2 top-1/2 z-10 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-[11px] font-black uppercase tracking-wide text-[#25292D] shadow-strong transition-all duration-300 ease-out md:flex ${
                   hoveredIndex === index ? "scale-100 opacity-100" : "scale-95 opacity-0"
                 }`}
-                style={{ left: "50%", top: "50%" }}
               >
-                {audioIndex === index ? (
-                  <VolumeX className="h-3.5 w-3.5 text-primary" />
-                ) : (
-                  <Volume2 className="h-3.5 w-3.5 text-primary" />
-                )}
+                {audioIndex === index ? <VolumeX className="h-3.5 w-3.5 text-primary" /> : <Volume2 className="h-3.5 w-3.5 text-primary" />}
                 {audioIndex === index ? "Clique e desative o áudio" : "Clique e ative o áudio"}
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };
