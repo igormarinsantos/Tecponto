@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { LANDING_QUALIFICATION_EVENT, openLandingQualification } from "@/features/whatsapp/landingQualification";
 import { cta, type CtaContext } from "@/features/whatsapp/ctaMessages";
 import { openDirectWhatsApp } from "@/features/whatsapp/directWhatsApp";
+import { trackQualificationOpen } from "@/lib/tracking";
 import whatsappLogo from "@/assets/icons/whatsapp-logo.svg";
 import type { LandingVariant } from "@/types/landing";
 
@@ -34,6 +35,7 @@ const WhatsAppButton = ({ variant, direct }: WhatsAppButtonProps) => {
         return;
       }
       setCtaContext(clicked);
+      trackQualificationOpen(clicked.id);
       setModalLoaded(true);
       setIsOpen(true);
     };

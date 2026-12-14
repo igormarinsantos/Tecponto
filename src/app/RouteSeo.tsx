@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { adPages } from "@/features/ads/adPages";
+import { trackPageView } from "@/lib/tracking";
 
 const seoByPath: Record<string, {
   title: string;
@@ -66,6 +67,7 @@ const RouteSeo = () => {
   useEffect(() => {
     const seo = seoByPath[pathname] ?? adSeoByPath[pathname] ?? seoByPath["/"];
     document.title = seo.title;
+    trackPageView(seo.title);
     ensureMeta("description").content = seo.description;
     ensureMeta("keywords").content = seo.keywords;
     ensureMeta("robots").content = seo.noindex ? "noindex, follow" : "index, follow";

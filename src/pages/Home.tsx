@@ -8,6 +8,7 @@ import Footer from "@/layouts/Footer";
 import WhatsAppButton from "@/features/whatsapp/WhatsAppButton";
 import WhatsAppQualificationModal from "@/features/whatsapp/WhatsAppQualificationModal";
 import { cta } from "@/features/whatsapp/ctaMessages";
+import { trackQualificationOpen } from "@/lib/tracking";
 import type { LandingVariant } from "@/types/landing";
 import brokenPhone from "@/assets/devices/reparo.webp";
 import perfectPhone from "@/assets/devices/compre.webp";
@@ -160,6 +161,7 @@ const Home = () => {
   const openModal = (variant?: LandingVariant) => {
     setModalVariant(variant);
     setIsModalOpen(true);
+    trackQualificationOpen(variant && cta.homeHero(variant).id);
   };
 
   const selectHeroMode = (index: number) => {

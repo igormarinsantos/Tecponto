@@ -1,6 +1,6 @@
 import type { LandingVariant } from "@/types/landing";
 import type { CtaContext } from "@/features/whatsapp/ctaMessages";
-import { SITE_GREETING, whatsAppUrl } from "@/features/whatsapp/whatsAppUrl";
+import { leadCodeLines, SITE_GREETING, whatsAppUrl } from "@/features/whatsapp/whatsAppUrl";
 
 
 export type QualificationValues = Record<string, string>;
@@ -133,4 +133,4 @@ export const buildQualificationMessage = (
 };
 
 export const buildWhatsAppUrl = (variant: LandingVariant, values: QualificationValues, ctaContext?: CtaContext) =>
-  whatsAppUrl([buildQualificationMessage(variant, values, ctaContext)]);
+  whatsAppUrl([buildQualificationMessage(variant, values, ctaContext), "", ...leadCodeLines()]);

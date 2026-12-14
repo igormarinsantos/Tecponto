@@ -1,10 +1,10 @@
 import type { CtaContext } from "@/features/whatsapp/ctaMessages";
-import { SITE_GREETING, whatsAppUrl } from "@/features/whatsapp/whatsAppUrl";
+import { leadCodeLines, SITE_GREETING, whatsAppUrl } from "@/features/whatsapp/whatsAppUrl";
 import { trackLead } from "@/lib/tracking";
 
 // Link simples do site (rodapé, FAQ, garantia), com a mensagem do botão e a medição do clique.
 export const siteWhatsAppLink = (cta: CtaContext) => ({
-  href: whatsAppUrl([SITE_GREETING, cta.mensagem]),
+  href: whatsAppUrl([SITE_GREETING, cta.mensagem, ...leadCodeLines()]),
   onClick: () => trackLead("whatsapp", "site", cta.id),
 });
 
@@ -16,6 +16,7 @@ const directWhatsAppUrl = (assunto = "conserto", cta?: CtaContext) =>
   whatsAppUrl([
     `Olá! Vim pelo anúncio de ${assunto}.`,
     !cta || cta.geral ? `Quero um orçamento de ${assunto}.` : cta.mensagem,
+    ...leadCodeLines(),
     "Modelo do celular: ",
   ]);
 

@@ -1,19 +1,54 @@
-type LeadChannel = "whatsapp" | "ligacao";
+import { GTM_ID } from "@/constants/tracking";
+import { adPages } from "@/features/ads/adPages";
+import { getAttribution, getLeadCode } from "@/lib/attribution";
 
-type TrackingWindow = Window & {
-  fbq?: (...args: unknown[]) => void;
-  gtag?: (...args: unknown[]) => void;
-  dataLayer?: Record<string, unknown>[];
+// Tudo passa pelo Google Tag Manager: o site só avisa o que aconteceu (dataLayer)
+// e o Tag Manager distribui para GA4, Google Ads e Pixel da Meta.
+// Eventos e campos estão documentados em materiais/rastreamento/plano-de-rastreamento.md.
+
+type LeadChannel = "whatsapp" | "ligacao";
+type TrackingWindow = Window & { dataLayer?: Record<string, unknown>[] };
+
+const push = (data: Record<string, unknown>) => {
+  const w = window as TrackingWindow;
+  w.dataLayer = w.dataLayer ?? [];
+  w.dataLayer.push(data);
 };
 
-// Registra um contato (clique no WhatsApp ou em "Ligar").
-// Funciona sozinho assim que o Pixel da Meta, o Google Ads/Analytics
-// ou o Google Tag Manager forem instalados no index.html.
-export const trackLead = (channel: LeadChannel, origem: string, detalhe?: string) => {
-  const w = window as TrackingWindow;
-  const params = { canal: channel, origem, detalhe: detalhe ?? "" };
+const pageContext = () => {
+  const path = window.location.pathname;
+  const niche = Object.entries(adPages).find(([, page]) => page.path === path)?.[0];
+  return { page_path: path, page_type: niche ? "anuncio" : "site", ad_niche: niche ?? "" };
+};
 
-  w.dataLayer?.push({ event: "lead_contato", ...params });
-  w.fbq?.("track", "Contact", params);
-  w.gtag?.("event", "generate_lead", { method: channel, origem, detalhe: detalhe ?? "" });
+export const loadTagManager = () => {
+  if (!GTM_ID) return;
+  push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+  document.head.appendChild(script);
+};
+
+// Troca de página dentro do site (o site não recarrega ao navegar).
+export const trackPageView = (title: string) => {
+  push({ event: "virtual_page_view", page_location: window.location.href, page_title: title, ...pageContext() });
+};
+
+// Abriu as perguntas antes do WhatsApp (páginas do site, não as de anúncio).
+export const trackQualificationOpen = (ctaId?: string) => {
+  push({ event: "qualification_open", cta_id: ctaId ?? "", ...pageContext() });
+};
+
+// Conversão principal: a pessoa foi para o WhatsApp.
+export const trackLead = (channel: LeadChannel, origem: string, ctaId?: string) => {
+  push({
+    event: "whatsapp_click",
+    lead_id: getLeadCode(),
+    lead_channel: channel,
+    lead_source: origem,
+    cta_id: ctaId ?? "",
+    ...pageContext(),
+    ...getAttribution(),
+  });
 };
