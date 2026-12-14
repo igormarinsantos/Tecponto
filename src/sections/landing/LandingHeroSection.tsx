@@ -422,11 +422,6 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
                   transition={{ duration: 0.8, delay: 0.7 }}
                   className="mb-5 md:mb-6"
                 >
-                  {content.price && (
-                    <p className="mb-3 text-sm text-muted-foreground md:text-base">
-                      A partir de <span className="text-2xl font-bold text-foreground md:text-3xl">{content.price}</span>
-                    </p>
-                  )}
                   <Button
                     size="lg"
                     onClick={() => openLandingQualification(cta.hero(variant))}
@@ -565,11 +560,6 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
                   transition={{ duration: 0.8, delay: 0.7 }}
                   className="mb-5 md:mb-6"
                 >
-                  {content.price && (
-                    <p className="mb-3 text-sm text-muted-foreground md:text-base">
-                      A partir de <span className="text-2xl font-bold text-foreground md:text-3xl">{content.price}</span>
-                    </p>
-                  )}
                   <Button
                     size="lg"
                     onClick={() => openLandingQualification(cta.hero(variant))}

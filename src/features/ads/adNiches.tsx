@@ -20,9 +20,6 @@ export type AdNiche = {
 
 const base = getLandingContent("repare");
 
-// Preço "a partir de" que aparece acima do botão da primeira tela.
-const PRECO_A_PARTIR_DE = "R$ 99,90";
-
 // Coloca o serviço do nicho em primeiro na lista.
 const servicesFirst = (title: string) => [
   ...base.services.items.filter((item) => item.title === title),
@@ -31,11 +28,21 @@ const servicesFirst = (title: string) => [
 
 const strong = (text: string) => <span className="font-bold text-foreground">{text}</span>;
 
+// Preço "a partir de" que entra no texto da primeira tela, em destaque.
+const preco = <span className="whitespace-nowrap font-bold text-primary">a partir de R$ 99,90</span>;
+
 export const adNiches: Record<AdNicheKey, AdNiche> = {
   geral: {
     origem: "lp-conserto-guarulhos",
     assunto: "conserto",
-    hero: { ...base.hero, price: PRECO_A_PARTIR_DE },
+    hero: {
+      ...base.hero,
+      description: (
+        <>
+          {strong("Conserto de celular em Guarulhos")} {preco}, com {strong("garantia de 90 dias")}. A maioria fica pronta em até 2 horas.
+        </>
+      ),
+    },
     services: base.services,
     faq: base.faq,
     finalCta: base.finalCta,
@@ -46,12 +53,11 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
     assunto: "troca de tela",
     hero: {
       ...base.hero,
-      price: PRECO_A_PARTIR_DE,
       title: "Tela do celular",
       highlight: "quebrou?",
       description: (
         <>
-          {strong("Troca de tela em Guarulhos")} com {strong("garantia de 90 dias")}. A maioria dos reparos fica pronta em até 2 horas.
+          {strong("Troca de tela em Guarulhos")} {preco}, com {strong("garantia de 90 dias")}. A maioria fica pronta em até 2 horas.
         </>
       ),
       features: [
@@ -102,12 +108,11 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
     hideShards: true,
     hero: {
       ...base.hero,
-      price: PRECO_A_PARTIR_DE,
       title: "Bateria do celular",
       highlight: "acabando rápido?",
       description: (
         <>
-          {strong("Troca de bateria em Guarulhos")}: bateria nova, teste de funcionamento e {strong("garantia de 90 dias")}.
+          {strong("Troca de bateria em Guarulhos")} {preco}: bateria nova, teste de funcionamento e {strong("garantia de 90 dias")}.
         </>
       ),
       features: [
@@ -158,12 +163,11 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
     assunto: "conserto de iPhone",
     hero: {
       ...base.hero,
-      price: PRECO_A_PARTIR_DE,
       title: "Conserto de iPhone",
       highlight: "em Guarulhos",
       description: (
         <>
-          {strong("Tela, bateria, conector e mais")}. Orçamento grátis pelo WhatsApp e {strong("garantia de 90 dias")}.
+          {strong("Tela, bateria, conector e mais")} {preco}. Orçamento grátis pelo WhatsApp e {strong("garantia de 90 dias")}.
         </>
       ),
       features: [
