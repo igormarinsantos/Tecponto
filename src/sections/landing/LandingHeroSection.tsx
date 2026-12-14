@@ -12,6 +12,7 @@ import type { LandingVariant } from "@/types/landing";
 import { getLandingContent } from "@/content/landingContent";
 import type { LandingVariantContent } from "@/content/landingContent";
 import { openLandingQualification } from "@/features/whatsapp/landingQualification";
+import { cta } from "@/features/whatsapp/ctaMessages";
 
 // Import glass shard PNG cutouts
 import shard1 from "@/assets/repare/shard-1.webp";
@@ -420,7 +421,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
                 >
                   <Button
                     size="lg"
-                    onClick={openLandingQualification}
+                    onClick={() => openLandingQualification(cta.hero(variant))}
                     className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-6 md:px-8 py-5 md:py-6 text-sm md:text-base rounded-full uppercase shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 group"
                   >
                     <span>Solicitar Orçamento Grátis</span>
@@ -557,7 +558,7 @@ const LandingHeroSection = ({ variant = "repare", skipIntro = false, content: co
                 >
                   <Button
                     size="lg"
-                    onClick={openLandingQualification}
+                    onClick={() => openLandingQualification(cta.hero(variant))}
                     className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-6 md:px-8 py-5 md:py-6 text-sm md:text-base rounded-full uppercase shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 group"
                   >
                     <span>Solicitar Orçamento Grátis</span>

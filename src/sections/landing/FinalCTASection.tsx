@@ -6,6 +6,7 @@ import type { LandingVariant } from "@/types/landing";
 import { getLandingContent } from "@/content/landingContent";
 import type { LandingVariantContent } from "@/content/landingContent";
 import { openLandingQualification } from "@/features/whatsapp/landingQualification";
+import { cta } from "@/features/whatsapp/ctaMessages";
 
 type FinalCTASectionProps = {
   variant?: LandingVariant;
@@ -36,7 +37,7 @@ const FinalCTASection = ({ variant = "repare", content: contentOverride }: Final
 
           <Button
             size="lg"
-            onClick={openLandingQualification}
+            onClick={() => openLandingQualification(cta.final(variant))}
             className="h-[52px] w-full max-w-sm rounded-full bg-primary px-6 py-5 text-sm font-bold uppercase text-primary-foreground hover:bg-primary/90 md:w-auto md:px-12 md:py-6 md:text-lg"
           >
             {content.button}

@@ -2,6 +2,9 @@ import { ExternalLink, Instagram, MessageCircle } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import logo from "@/assets/brand/logo-horizontal.png";
 import { SHOPEE_STORE_URL } from "@/constants/links";
+import { cta } from "@/features/whatsapp/ctaMessages";
+import { siteWhatsAppUrl } from "@/features/whatsapp/directWhatsApp";
+import { trackLead } from "@/lib/tracking";
 
 const mainLinks = [
   { label: "Compre", path: SHOPEE_STORE_URL, external: true },
@@ -48,7 +51,8 @@ const Footer = () => {
           {/* Socials / Contact */}
           <div className="grid w-full grid-cols-2 gap-x-8 gap-y-3 text-sm text-muted-foreground md:flex md:w-auto md:flex-wrap md:gap-6">
             <a
-              href="https://wa.me/5511930642742"
+              href={siteWhatsAppUrl(cta.rodape)}
+              onClick={() => trackLead("whatsapp", "site", cta.rodape.id)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 hover:text-foreground transition-colors"

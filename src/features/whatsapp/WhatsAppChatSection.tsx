@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { CheckCheck, Send } from "lucide-react";
 import WhatsAppQualificationModal from "@/features/whatsapp/WhatsAppQualificationModal";
+import { cta } from "@/features/whatsapp/ctaMessages";
 import whatsappAssistant from "@/assets/people/whatsapp-assistant.png";
 import type { LandingVariant } from "@/types/landing";
 import { defaultWhatsAppChatContent, getLandingContent } from "@/content/landingContent";
@@ -18,7 +19,7 @@ const WhatsAppChatSection = ({ variant }: WhatsAppChatSectionProps) => {
 
   return (
     <section ref={ref} id="whatsapp-chat" className="py-12 md:py-20" style={{ backgroundColor: "#F0EFF5" }}>
-      <WhatsAppQualificationModal isOpen={isOpen} onClose={() => setIsOpen(false)} variant={variant} />
+      <WhatsAppQualificationModal isOpen={isOpen} onClose={() => setIsOpen(false)} variant={variant} cta={cta.simulacaoChat} />
       <div className="container mx-auto px-4">
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 md:gap-8">
           <motion.div

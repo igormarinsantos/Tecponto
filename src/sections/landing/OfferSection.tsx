@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Tag } from "lucide-react";
 import { openLandingQualification } from "@/features/whatsapp/landingQualification";
+import { cta } from "@/features/whatsapp/ctaMessages";
 
 const OfferSection = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -59,7 +60,7 @@ const OfferSection = () => {
 
           <Button
             size="sm"
-            onClick={openLandingQualification}
+            onClick={() => openLandingQualification(cta.oferta)}
             className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 font-bold text-sm md:text-sm px-3 md:px-6 h-9 md:h-10 hover:scale-105 transition-base whitespace-nowrap uppercase w-full sm:w-auto"
           >
             Aproveitar Agora

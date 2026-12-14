@@ -13,6 +13,9 @@ import {
 import { Button } from "@/components/ui/button";
 import WhatsAppButton from "@/features/whatsapp/WhatsAppButton";
 import Footer from "@/layouts/Footer";
+import { cta } from "@/features/whatsapp/ctaMessages";
+import { siteWhatsAppUrl } from "@/features/whatsapp/directWhatsApp";
+import { trackLead } from "@/lib/tracking";
 
 const summaryItems = [
   {
@@ -90,8 +93,7 @@ const excludedItems = [
   "Uso inadequado após o atendimento",
 ];
 
-const warrantyWhatsAppUrl =
-  "https://wa.me/5511930642742?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20a%20garantia%20do%20meu%20aparelho.";
+const warrantyWhatsAppUrl = siteWhatsAppUrl(cta.garantiaPagina);
 
 const Garantia = () => {
   return (
@@ -231,7 +233,7 @@ const Garantia = () => {
             </p>
           </div>
           <Button asChild size="lg" className="mx-auto h-14 rounded-lg px-7 font-bold uppercase lg:mx-0">
-            <a href={warrantyWhatsAppUrl} target="_blank" rel="noopener noreferrer">
+            <a href={warrantyWhatsAppUrl} onClick={() => trackLead("whatsapp", "site", cta.garantiaPagina.id)} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="mr-2 h-5 w-5" />
               Acionar garantia
               <ArrowRight className="ml-2 h-4 w-4" />

@@ -1,4 +1,5 @@
 import type { LandingVariant } from "@/types/landing";
+import type { CtaContext } from "@/features/whatsapp/ctaMessages";
 
 export const WHATSAPP_PHONE = "5511930642742";
 
@@ -117,10 +118,12 @@ export const qualificationFlow: Record<LandingVariant, {
 export const buildQualificationMessage = (
   variant: LandingVariant,
   values: QualificationValues,
+  ctaContext?: CtaContext,
 ) => {
   const flow = qualificationFlow[variant];
   const lines = [
     "Olá! Vim pelo site da TecPonto.",
+    ...(ctaContext ? [ctaContext.mensagem] : []),
     `Modalidade: ${flow.title}`,
     "",
     ...flow.fields.map((field) => `${field.label}: ${values[field.id] || "Não informado"}`),
@@ -129,5 +132,5 @@ export const buildQualificationMessage = (
   return lines.join("\n");
 };
 
-export const buildWhatsAppUrl = (variant: LandingVariant, values: QualificationValues) =>
-  `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(buildQualificationMessage(variant, values))}`;
+export const buildWhatsAppUrl = (variant: LandingVariant, values: QualificationValues, ctaContext?: CtaContext) =>
+  `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(buildQualificationMessage(variant, values, ctaContext))}`;

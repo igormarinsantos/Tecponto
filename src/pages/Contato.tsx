@@ -2,7 +2,8 @@ import { ArrowDown, Instagram, MapPin, MessageCircle, Navigation } from "lucide-
 import { Button } from "@/components/ui/button";
 import WhatsAppButton from "@/features/whatsapp/WhatsAppButton";
 import WhatsAppChatSection from "@/features/whatsapp/WhatsAppChatSection";
-import { LANDING_QUALIFICATION_EVENT } from "@/features/whatsapp/landingQualification";
+import { openLandingQualification } from "@/features/whatsapp/landingQualification";
+import { cta, type CtaContext } from "@/features/whatsapp/ctaMessages";
 import Footer from "@/layouts/Footer";
 
 const address = "R. Itatira, 341 - Parque Uirapuru, Guarulhos - SP, 07230-300";
@@ -10,9 +11,7 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
 
 const Contato = () => {
-  const openQualification = () => {
-    window.dispatchEvent(new Event(LANDING_QUALIFICATION_EVENT));
-  };
+  const openQualification = (clicked: CtaContext) => openLandingQualification(clicked);
 
   const scrollToLocation = () => {
     document.getElementById("localizacao")?.scrollIntoView({ behavior: "smooth" });
@@ -33,7 +32,7 @@ const Contato = () => {
           </p>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button onClick={openQualification} size="lg" className="h-14 rounded-lg px-7 font-bold uppercase">
+            <Button onClick={() => openQualification(cta.contatoTopo)} size="lg" className="h-14 rounded-lg px-7 font-bold uppercase">
               <MessageCircle className="mr-2 h-5 w-5" />
               Iniciar atendimento
             </Button>
@@ -50,7 +49,7 @@ const Contato = () => {
         <div className="container mx-auto grid max-w-5xl gap-3 px-4 md:grid-cols-3">
           <button
             type="button"
-            onClick={openQualification}
+            onClick={() => openQualification(cta.contatoCartao)}
             className="flex items-center gap-4 rounded-lg border border-border bg-background p-4 text-left transition-colors hover:border-primary/40"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#25D366]/10 text-[#1EAF54]">

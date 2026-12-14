@@ -6,6 +6,7 @@ import type { LandingVariant } from "@/types/landing";
 import { getLandingContent } from "@/content/landingContent";
 import type { LandingServiceItem, LandingVariantContent } from "@/content/landingContent";
 import { openLandingQualification } from "@/features/whatsapp/landingQualification";
+import { cta } from "@/features/whatsapp/ctaMessages";
 
 type ServiceCardItem = LandingServiceItem & {
   isCTA?: boolean;
@@ -53,7 +54,7 @@ const LandingServicesSection = ({ variant = "repare", content: contentOverride }
             >
               {service.isCTA ? (
                 <div
-                  onClick={openLandingQualification}
+                  onClick={() => openLandingQualification(cta.servicosFinal(variant))}
                   className="relative flex h-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-primary/20 bg-gradient-to-br from-primary/10 via-primary/5 to-primary/10 p-6 text-center shadow-soft transition-base hover:shadow-strong md:p-8"
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-base" />
@@ -71,7 +72,7 @@ const LandingServicesSection = ({ variant = "repare", content: contentOverride }
                 </div>
               ) : (
                 <div
-                  onClick={openLandingQualification}
+                  onClick={() => openLandingQualification(cta.servico(variant, service.title))}
                   className="relative h-full cursor-pointer overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-base hover:shadow-strong"
                 >
                   <div className="relative h-40 overflow-hidden bg-gradient-to-br from-primary/5 to-primary/10 md:h-48">

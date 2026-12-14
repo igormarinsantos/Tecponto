@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import WhatsAppQualificationModal from "@/features/whatsapp/WhatsAppQualificationModal";
-import { LANDING_QUALIFICATION_EVENT } from "@/features/whatsapp/landingQualification";
+import { LANDING_QUALIFICATION_EVENT, openLandingQualification } from "@/features/whatsapp/landingQualification";
+import { cta, type CtaContext } from "@/features/whatsapp/ctaMessages";
 import { openDirectWhatsApp } from "@/features/whatsapp/directWhatsApp";
 import whatsappLogo from "@/assets/icons/whatsapp-logo.svg";
 import type { LandingVariant } from "@/types/landing";
@@ -15,15 +16,21 @@ type WhatsAppButtonProps = {
 
 const WhatsAppButton = ({ variant, directOrigin, directSubject }: WhatsAppButtonProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [ctaContext, setCtaContext] = useState<CtaContext>(cta.flutuante);
   const [offerVisible, setOfferVisible] = useState(false);
   const lastScrollY = useRef(0);
   const animationFrame = useRef<number | null>(null);
   const shouldAvoidOfferBanner = Boolean(variant && variant !== "troque");
 
   useEffect(() => {
-    const openQualification = () => {
-      if (directOrigin) openDirectWhatsApp(directOrigin, directSubject);
-      else setIsOpen(true);
+    const openQualification = (event: Event) => {
+      const clicked = (event as CustomEvent<CtaContext | undefined>).detail ?? cta.flutuante;
+      if (directOrigin) {
+        openDirectWhatsApp(directOrigin, directSubject, clicked);
+        return;
+      }
+      setCtaContext(clicked);
+      setIsOpen(true);
     };
     window.addEventListener(LANDING_QUALIFICATION_EVENT, openQualification);
     return () => window.removeEventListener(LANDING_QUALIFICATION_EVENT, openQualification);
@@ -59,11 +66,11 @@ const WhatsAppButton = ({ variant, directOrigin, directSubject }: WhatsAppButton
   return (
     <>
       {!directOrigin && (
-        <WhatsAppQualificationModal isOpen={isOpen} onClose={() => setIsOpen(false)} variant={variant} />
+        <WhatsAppQualificationModal isOpen={isOpen} onClose={() => setIsOpen(false)} variant={variant} cta={ctaContext} />
       )}
 
       <motion.button
-        onClick={() => (directOrigin ? openDirectWhatsApp(directOrigin, directSubject) : setIsOpen(true))}
+        onClick={() => openLandingQualification(cta.flutuante)}
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.25, delay: isOpen ? 0 : 1 }}

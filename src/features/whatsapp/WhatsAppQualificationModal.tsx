@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import whatsappAssistant from "@/assets/people/whatsapp-assistant.png";
 import { SHOPEE_STORE_URL } from "@/constants/links";
+import type { CtaContext } from "@/features/whatsapp/ctaMessages";
+import { trackLead } from "@/lib/tracking";
 import { buildWhatsAppUrl, qualificationFlow, type QualificationField, type QualificationValues } from "@/features/whatsapp/qualification";
 import type { LandingVariant } from "@/types/landing";
 
@@ -11,6 +13,8 @@ type WhatsAppQualificationModalProps = {
   isOpen: boolean;
   onClose: () => void;
   variant?: LandingVariant;
+  // Qual botão abriu a conversa (entra na mensagem e na medição).
+  cta?: CtaContext;
 };
 
 type ChatMessage = {
@@ -88,7 +92,7 @@ const TypingBubble = () => (
 const getFlowFields = (selectedVariant: LandingVariant | null, flowFields: QualificationField[] = []) =>
   selectedVariant === "compre" ? [] : flowFields;
 
-const WhatsAppQualificationModal = ({ isOpen, onClose, variant }: WhatsAppQualificationModalProps) => {
+const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext }: WhatsAppQualificationModalProps) => {
   const [selectedVariant, setSelectedVariant] = useState<LandingVariant | null>(variant ?? null);
   const [values, setValues] = useState<QualificationValues>({});
   const [draft, setDraft] = useState("");
@@ -411,7 +415,8 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant }: WhatsAppQualif
       return;
     }
 
-    window.open(buildWhatsAppUrl(selectedVariant, values), "_blank");
+    trackLead("whatsapp", `site-${selectedVariant}`, ctaContext?.id);
+    window.open(buildWhatsAppUrl(selectedVariant, values, ctaContext), "_blank");
     localStorage.removeItem(STORAGE_KEY);
     onClose();
   };
