@@ -3,26 +3,26 @@ import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import avaliacaoTela from "@/assets/media/avaliacao-tela.mp4";
 import avaliacaoTelaCapa from "@/assets/media/avaliacao-tela.webp";
-import avaliacaoHomemJovem from "@/assets/media/avaliacao-homem-jovem.mp4";
-import avaliacaoHomemJovemCapa from "@/assets/media/avaliacao-homem-jovem.webp";
+import avaliacaoIphone from "@/assets/media/avaliacao-iphone.mp4";
+import avaliacaoIphoneCapa from "@/assets/media/avaliacao-iphone.webp";
 import avaliacaoBateria from "@/assets/media/avaliacao-bateria.mp4";
 import avaliacaoBateriaCapa from "@/assets/media/avaliacao-bateria.webp";
-import avaliacaoMulherJovem from "@/assets/media/avaliacao-mulher-jovem.mp4";
-import avaliacaoMulherJovemCapa from "@/assets/media/avaliacao-mulher-jovem.webp";
+import avaliacaoAtendimento from "@/assets/media/avaliacao-atendimento.mp4";
+import avaliacaoAtendimentoCapa from "@/assets/media/avaliacao-atendimento.webp";
 import avaliacaoNaoLigava from "@/assets/media/avaliacao-nao-ligava.mp4";
 import avaliacaoNaoLigavaCapa from "@/assets/media/avaliacao-nao-ligava.webp";
-import avaliacaoMulher from "@/assets/media/avaliacao-mulher.mp4";
-import avaliacaoMulherCapa from "@/assets/media/avaliacao-mulher.webp";
+import avaliacaoIndica from "@/assets/media/avaliacao-indica.mp4";
+import avaliacaoIndicaCapa from "@/assets/media/avaliacao-indica.webp";
 import avaliacaoCamera from "@/assets/media/avaliacao-camera.mp4";
 import avaliacaoCameraCapa from "@/assets/media/avaliacao-camera.webp";
 
 const storyVideos = [
   { title: "Troca de tela", description: "Tela nova e celular como novo", video: avaliacaoTela, poster: avaliacaoTelaCapa },
-  { title: "Rafael Martins", description: "Atendimento rápido e sem enrolação", video: avaliacaoHomemJovem, poster: avaliacaoHomemJovemCapa },
+  { title: "Conserto de iPhone", description: "Atendimento rápido e sem enrolação", video: avaliacaoIphone, poster: avaliacaoIphoneCapa },
   { title: "Troca de bateria", description: "Bateria nova, dura o dia todo de novo", video: avaliacaoBateria, poster: avaliacaoBateriaCapa },
-  { title: "Camila Ferreira", description: "Orçamento pelo WhatsApp em minutos", video: avaliacaoMulherJovem, poster: avaliacaoMulherJovemCapa },
+  { title: "Atendimento rápido", description: "Orçamento pelo WhatsApp em minutos", video: avaliacaoAtendimento, poster: avaliacaoAtendimentoCapa },
   { title: "Não ligava", description: "Chegou desligado, saiu funcionando", video: avaliacaoNaoLigava, poster: avaliacaoNaoLigavaCapa },
-  { title: "Juliana Rocha", description: "Voltaria e indico para a família", video: avaliacaoMulher, poster: avaliacaoMulherCapa },
+  { title: "Recomendo", description: "Voltaria e indico para a família", video: avaliacaoIndica, poster: avaliacaoIndicaCapa },
   { title: "Câmera", description: "Foto nítida de novo", video: avaliacaoCamera, poster: avaliacaoCameraCapa },
 ];
 
