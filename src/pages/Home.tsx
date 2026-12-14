@@ -15,10 +15,10 @@ import motoboy from "@/assets/devices/troca.webp";
 import homeHeroCompre from "@/assets/devices/home-hero-compre.webp";
 import homeHeroRepare from "@/assets/devices/home-hero-repare.webp";
 import homeHeroTroque from "@/assets/devices/home-hero-troque.webp";
-import customer1 from "@/assets/people/customer-1.jpg";
-import customer2 from "@/assets/people/customer-2.jpg";
-import customer3 from "@/assets/people/customer-3.jpg";
-import customer4 from "@/assets/people/customer-4.jpg";
+import customer1 from "@/assets/people/customer-1.webp";
+import customer2 from "@/assets/people/customer-2.webp";
+import customer3 from "@/assets/people/customer-3.webp";
+import customer4 from "@/assets/people/customer-4.webp";
 import whatsappLogo from "@/assets/icons/whatsapp-logo.svg";
 import { SHOPEE_STORE_URL } from "@/constants/links";
 
