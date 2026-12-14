@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import avaliacaoTela from "@/assets/media/avaliacao-tela.mp4";
 import avaliacaoTelaCapa from "@/assets/media/avaliacao-tela.webp";
 import avaliacaoHomemJovem from "@/assets/media/avaliacao-homem-jovem.mp4";
@@ -33,21 +33,22 @@ const BentoTestimonials = () => {
   const ref = useRef(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
+  // Os vídeos só começam a baixar e tocar quando a seção chega perto da tela.
+  const isNear = useInView(ref, { margin: "300px 0px" });
   const [hoveredIndex, setHoveredIndex] = useState(-1);
   const [audioIndex, setAudioIndex] = useState(-1);
 
-  const playVideo = (index: number) => {
-    const video = videoRefs.current[index];
-    if (!video) return;
-    video.muted = audioIndex !== index;
-    video.play().catch(() => undefined);
-  };
+  // Todos ficam em loop sem som enquanto a seção está na tela; fora dela, param.
+  useEffect(() => {
+    videoRefs.current.forEach((video) => {
+      if (!video) return;
+      if (isNear) video.play().catch(() => undefined);
+      else video.pause();
+    });
+    if (!isNear) setAudioIndex(-1);
+  }, [isNear]);
 
-  const stopVideo = (index: number) => {
-    if (audioIndex !== index) videoRefs.current[index]?.pause();
-  };
-
-  // Um toque liga o som daquele vídeo (e para o carrossel); outro toque desliga.
+  // Clique: o vídeo volta do começo com som. Clicar de novo tira o som.
   const toggleAudio = (index: number) => {
     const nextAudioIndex = audioIndex === index ? -1 : index;
     setAudioIndex(nextAudioIndex);
@@ -55,8 +56,8 @@ const BentoTestimonials = () => {
     videoRefs.current.forEach((video, videoIndex) => {
       if (!video) return;
       video.muted = videoIndex !== nextAudioIndex;
-      if (videoIndex === nextAudioIndex) video.play().catch(() => undefined);
-      else video.pause();
+      if (videoIndex === nextAudioIndex) video.currentTime = 0;
+      video.play().catch(() => undefined);
     });
   };
 
@@ -92,14 +93,8 @@ const BentoTestimonials = () => {
             <article
               key={index}
               aria-hidden={index >= storyVideos.length || undefined}
-              onMouseEnter={() => {
-                setHoveredIndex(index);
-                playVideo(index);
-              }}
-              onMouseLeave={() => {
-                setHoveredIndex(-1);
-                stopVideo(index);
-              }}
+              onMouseEnter={() => setHoveredIndex(index)}
+              onMouseLeave={() => setHoveredIndex(-1)}
               onClick={() => toggleAudio(index)}
               className="group relative aspect-[9/16] w-[200px] shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-border bg-[#25292D] shadow-strong md:w-[260px]"
             >
@@ -111,7 +106,8 @@ const BentoTestimonials = () => {
                 loop
                 muted={audioIndex !== index}
                 playsInline
-                preload="none"
+                autoPlay={isNear}
+                preload={isNear ? "auto" : "none"}
                 poster={story.poster}
                 disablePictureInPicture
                 onContextMenu={(event) => event.preventDefault()}
