@@ -58,6 +58,7 @@ export type LandingVariantContent = {
     floatingBadge: string;
     image: string;
     imageAlt: string;
+    price?: string; // "a partir de", mostrado acima do botão (só nas páginas de anúncio)
   };
   services: {
     title: string;

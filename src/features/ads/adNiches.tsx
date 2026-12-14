@@ -20,6 +20,9 @@ export type AdNiche = {
 
 const base = getLandingContent("repare");
 
+// Preço "a partir de" que aparece acima do botão da primeira tela.
+const PRECO_A_PARTIR_DE = "R$ 99,90";
+
 // Coloca o serviço do nicho em primeiro na lista.
 const servicesFirst = (title: string) => [
   ...base.services.items.filter((item) => item.title === title),
@@ -32,7 +35,7 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
   geral: {
     origem: "lp-conserto-guarulhos",
     assunto: "conserto",
-    hero: base.hero,
+    hero: { ...base.hero, price: PRECO_A_PARTIR_DE },
     services: base.services,
     faq: base.faq,
     finalCta: base.finalCta,
@@ -43,6 +46,7 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
     assunto: "troca de tela",
     hero: {
       ...base.hero,
+      price: PRECO_A_PARTIR_DE,
       title: "Tela do celular",
       highlight: "quebrou?",
       description: (
@@ -98,6 +102,7 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
     hideShards: true,
     hero: {
       ...base.hero,
+      price: PRECO_A_PARTIR_DE,
       title: "Bateria do celular",
       highlight: "acabando rápido?",
       description: (
@@ -153,6 +158,7 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
     assunto: "conserto de iPhone",
     hero: {
       ...base.hero,
+      price: PRECO_A_PARTIR_DE,
       title: "Conserto de iPhone",
       highlight: "em Guarulhos",
       description: (
