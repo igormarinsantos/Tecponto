@@ -83,10 +83,10 @@ const BentoTestimonials = () => {
         initial={{ opacity: 0 }}
         animate={isInView ? { opacity: 1 } : {}}
         transition={{ duration: 0.6, delay: 0.2 }}
-        className="[mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-x-auto"
+        className="[mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
       >
         <div
-          className="flex w-max animate-marquee gap-4 motion-reduce:animate-none md:gap-6"
+          className="flex w-max animate-marquee gap-4 md:gap-6"
           style={{ animationPlayState: paused ? "paused" : "running" }}
         >
           {loopVideos.map((story, index) => (

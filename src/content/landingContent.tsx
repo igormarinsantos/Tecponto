@@ -104,8 +104,8 @@ export type LandingVariantContent = {
 const repareComparisonRows: LandingComparisonRow[] = [
   { other: "Sem garantia ou apenas 30 dias", tecponto: "Garantia de 90 dias" },
   { other: "Qualidade da peça pouco clara", tecponto: "Peças informadas antes do reparo" },
-  { other: "Atendimento sem orientação pelo WhatsApp", tecponto: "Atendimento inicial pelo WhatsApp" },
-  { other: "Demora de dias ou semanas", tecponto: "Reparo em até 2 horas" },
+  { other: "Você só descobre o preço no balcão", tecponto: "Orçamento grátis pelo WhatsApp" },
+  { other: "Demora de dias ou semanas", tecponto: "Maioria pronta em até 2 horas" },
 ];
 
 const tradeComparisonRows: LandingComparisonRow[] = [
@@ -144,40 +144,40 @@ export const landingContent: Record<LandingVariant, LandingVariantContent> = {
       highlight: "quebrou?",
       description: (
         <>
-          <span className="font-bold text-foreground">Conserto rápido</span>,{" "}
+          A maioria fica <span className="font-bold text-foreground">pronta em até 2 horas</span>, com{" "}
           <span className="font-bold text-foreground">garantia de 90 dias</span> e{" "}
-          <span className="font-bold text-foreground">atendimento especializado</span> que você merece
+          <span className="font-bold text-foreground">orçamento grátis</span> pelo WhatsApp
         </>
       ),
       features: [
-        { icon: Zap, text: "Reparo Rápido" },
+        { icon: Zap, text: "Pronto em até 2h" },
         { icon: Shield, text: "90 Dias Garantia" },
-        { icon: Award, text: "Peças Originais" },
+        { icon: Award, text: "Orçamento Grátis" },
       ],
-      floatingBadge: "Reparo em 2h",
+      floatingBadge: "Pronto em até 2h",
       image: reparoPhone,
       imageAlt: "Celular quebrado - Conserto profissional",
     },
     services: {
-      title: "Nossas Soluções",
+      title: "O que a gente resolve",
       subtitle: (
         <>
-          <span className="font-bold text-foreground">Reparos para os problemas mais comuns</span> em celulares iPhone, Samsung, Motorola e Xiaomi
+          <span className="font-bold text-foreground">Tela, bateria, conector, som e sistema</span> de iPhone, Samsung, Motorola e Xiaomi. Você sabe o valor antes de começar.
         </>
       ),
-      ctaTitle: "Pronto pra consertar?",
+      ctaTitle: "Quanto fica o seu?",
       ctaDescription: (
         <>
-          <span className="font-bold text-foreground">Receba um orçamento gratuito</span> em até 5 minutos
+          <span className="font-bold text-foreground">Orçamento grátis</span> no WhatsApp em até 5 minutos
         </>
       ),
-      ctaButton: "Solicitar Orçamento",
+      ctaButton: "Quero meu orçamento",
       items: [
-        { image: screenRepair, title: "Troca de Tela", description: "Substituição de tela com avaliação do modelo e orientação antes do reparo" },
-        { image: battery, title: "Troca de Bateria", description: "Bateria nova, teste de funcionamento e garantia de 90 dias" },
-        { image: internalRepair, title: "Reparos Internos", description: "Análise de placa, conectores e componentes internos do aparelho" },
-        { image: software, title: "Problemas de Software", description: "Formatação, atualização e correção de travamentos com orientação técnica" },
-        { image: speaker, title: "Áudio e Microfone", description: "Reparo de alto-falante, microfone e falhas de som no celular" },
+        { image: screenRepair, title: "Troca de Tela", description: "Trincada, manchada ou sem toque? Tela nova com garantia de 90 dias." },
+        { image: battery, title: "Troca de Bateria", description: "Descarrega rápido ou desliga sozinho? Bateria nova, testada e com 90 dias de garantia." },
+        { image: internalRepair, title: "Reparos Internos", description: "Não liga, não carrega ou caiu na água? Diagnóstico de placa e conectores." },
+        { image: software, title: "Problemas de Software", description: "Travando, lento ou reiniciando sozinho? Formatação, atualização e correção." },
+        { image: speaker, title: "Áudio e Microfone", description: "Ninguém te ouve na ligação? Reparo de alto-falante, microfone e som." },
       ],
     },
     warranty: {
@@ -185,29 +185,28 @@ export const landingContent: Record<LandingVariant, LandingVariantContent> = {
       title: "Garantia de 90 Dias",
       description: (
         <>
-          <span className="font-bold text-white">Todos os nossos reparos</span> incluem{" "}
-          <span className="font-bold text-primary">garantia de 90 dias</span>.
-          Trabalhamos com <span className="font-semibold">peças de qualidade</span> e <span className="font-semibold">técnicos especializados</span> para
-          entregar um reparo explicado antes da aprovação.
+          <span className="font-bold text-white">Se o defeito que a gente consertou voltar</span> em até 90 dias,{" "}
+          <span className="font-bold text-primary">resolvemos sem custo</span>. Peça de qualidade, técnico especializado e
+          valor aprovado por você antes de começar.
         </>
       ),
-      buttonText: "Solicitar Garantia",
+      buttonText: "Consertar com garantia",
     },
     delivery: {
       image: motoboyImg,
-      title: "Leva e Traz",
+      title: "Buscamos e entregamos seu aparelho",
       description: (
         <>
-          <span className="font-bold text-white">Combinamos busca e entrega</span> do seu celular com <span className="font-semibold">orientação pelo WhatsApp</span> na região de{" "}
-          <span className="font-bold text-white">Guarulhos e São Paulo</span>,
-          <span className="font-bold"> conforme disponibilidade</span>. Você acompanha o atendimento com mais praticidade.
+          <span className="font-bold text-white">Sem tempo de sair de casa?</span> Nosso motoboy busca o celular onde você estiver em{" "}
+          <span className="font-bold text-white">Guarulhos e região</span>, a gente conserta e devolve pronto, com{" "}
+          <span className="font-bold text-white">garantia de 90 dias</span>. Consulte a disponibilidade para o seu bairro.
         </>
       ),
-      buttonText: "Solicitar Coleta",
+      buttonText: "Agendar coleta",
     },
     comparison: {
-      title: "Por Que Escolher a TecPonto?",
-      subtitle: "Veja como a TecPonto reduz risco, prazo e dúvida no atendimento",
+      title: "Por que a TecPonto?",
+      subtitle: "Menos espera, menos risco e preço combinado antes de começar",
       rows: repareComparisonRows,
     },
     faq: [
@@ -221,13 +220,13 @@ export const landingContent: Record<LandingVariant, LandingVariantContent> = {
     finalCta: {
       title: (
         <>
-          Seu celular funcionando em pouco
+          Celular quebrado não espera.
           <br />
-          tempo, <span className="text-primary">rápido e sem dor de cabeça</span>
+          <span className="text-primary">Conserte com 90 dias de garantia.</span>
         </>
       ),
-      subtitle: "Diagnóstico, orientação pelo WhatsApp e garantia de 90 dias no reparo",
-      button: "Quero um Orçamento Gratuito",
+      subtitle: "Orçamento grátis pelo WhatsApp, a maioria fica pronta em até 2 horas e você aprova o valor antes de começar",
+      button: "Quero meu orçamento grátis",
       bullets: ["Resposta em até 5 minutos", "Garantia de 90 dias", "Busca e entrega grátis"],
     },
     whatsappChat: {
@@ -393,19 +392,19 @@ export const landingContent: Record<LandingVariant, LandingVariantContent> = {
     },
     delivery: {
       image: motoboyImg,
-      title: "Leva e Traz",
+      title: "Buscamos e entregamos seu aparelho",
       description: (
         <>
-          <span className="font-bold text-white">Combinamos busca e entrega</span> do seu celular com <span className="font-semibold">orientação pelo WhatsApp</span> na região de{" "}
-          <span className="font-bold text-white">Guarulhos e São Paulo</span>,
-          <span className="font-bold"> conforme disponibilidade</span>. Você acompanha o atendimento com mais praticidade.
+          <span className="font-bold text-white">Sem tempo de sair de casa?</span> Nosso motoboy busca o celular onde você estiver em{" "}
+          <span className="font-bold text-white">Guarulhos e região</span>, a gente conserta e devolve pronto, com{" "}
+          <span className="font-bold text-white">garantia de 90 dias</span>. Consulte a disponibilidade para o seu bairro.
         </>
       ),
-      buttonText: "Solicitar Coleta",
+      buttonText: "Agendar coleta",
     },
     comparison: {
-      title: "Por Que Escolher a TecPonto?",
-      subtitle: "Veja como a TecPonto reduz risco, prazo e dúvida no atendimento",
+      title: "Por que a TecPonto?",
+      subtitle: "Menos espera, menos risco e preço combinado antes de começar",
       rows: repareComparisonRows,
     },
     faq: [

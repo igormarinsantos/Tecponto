@@ -47,12 +47,12 @@ export const cta = {
 
   // Seção de garantia
   garantia: porPagina("garantia", {
-    repare: "Quero saber mais sobre a garantia de 90 dias do conserto.",
+    repare: "Quero um orçamento de conserto com garantia de 90 dias.",
     troque: "Quero ver os modelos premium disponíveis para troca.",
     compre: "Quero saber mais sobre a garantia de 90 dias dos aparelhos.",
   }),
 
-  // Seção leva e traz / usado vale dinheiro
+  // Seção "Buscamos e entregamos" / usado vale dinheiro
   levaETraz: porPagina("leva-e-traz", {
     repare: "Quero que vocês busquem meu celular para o conserto.",
     troque: "Quero saber quanto vale meu usado.",
