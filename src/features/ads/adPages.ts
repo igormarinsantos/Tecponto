@@ -7,7 +7,7 @@ export type AdNicheKey = "geral" | "tela" | "bateria" | "iphone";
 export const adPages: Record<AdNicheKey, { path: string; title: string; description: string }> = {
   geral: {
     path: "/conserto-celular-guarulhos",
-    title: "Conserto de Celular em Guarulhos | Pronto em até 2h | TecPonto",
+    title: "Conserto de Celular em Guarulhos | Reparo a partir de 60 min | TecPonto",
     description: "Conserto de celular em Guarulhos: tela, bateria, conector e mais. Orçamento grátis pelo WhatsApp e 90 dias de garantia.",
   },
   tela: {

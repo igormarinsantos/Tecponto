@@ -105,7 +105,7 @@ const repareComparisonRows: LandingComparisonRow[] = [
   { other: "Sem garantia ou apenas 30 dias", tecponto: "Garantia de 90 dias" },
   { other: "Qualidade da peça pouco clara", tecponto: "Peças informadas antes do reparo" },
   { other: "Você só descobre o preço no balcão", tecponto: "Orçamento grátis pelo WhatsApp" },
-  { other: "Demora de dias ou semanas", tecponto: "Maioria pronta em até 2 horas" },
+  { other: "Demora de dias ou semanas", tecponto: "Reparo a partir de 60 minutos" },
 ];
 
 const tradeComparisonRows: LandingComparisonRow[] = [
@@ -144,17 +144,17 @@ export const landingContent: Record<LandingVariant, LandingVariantContent> = {
       highlight: "quebrou?",
       description: (
         <>
-          A maioria fica <span className="font-bold text-foreground">pronta em até 2 horas</span>, com{" "}
+          <span className="font-bold text-foreground">Reparo a partir de 60 minutos</span>, com{" "}
           <span className="font-bold text-foreground">garantia de 90 dias</span> e{" "}
           <span className="font-bold text-foreground">orçamento grátis</span> pelo WhatsApp
         </>
       ),
       features: [
-        { icon: Zap, text: "Pronto em até 2h" },
+        { icon: Zap, text: "A partir de 60 min" },
         { icon: Shield, text: "90 Dias Garantia" },
         { icon: Award, text: "Orçamento Grátis" },
       ],
-      floatingBadge: "Pronto em até 2h",
+      floatingBadge: "A partir de 60 min",
       image: reparoPhone,
       imageAlt: "Celular quebrado - Conserto profissional",
     },
@@ -210,7 +210,7 @@ export const landingContent: Record<LandingVariant, LandingVariantContent> = {
       rows: repareComparisonRows,
     },
     faq: [
-      { icon: Clock, question: "Quanto tempo demora o reparo?", answer: "A maioria dos reparos é feita em até 2 horas. Casos mais complexos podem levar até 24 horas, mas sempre informamos o prazo antes de iniciar." },
+      { icon: Clock, question: "Quanto tempo demora o reparo?", answer: "O reparo leva a partir de 60 minutos. Casos mais complexos podem levar até 24 horas, mas sempre informamos o prazo antes de iniciar." },
       { icon: MapPin, question: "Vocês começam o atendimento pelo WhatsApp?", answer: "Sim. Você envia o modelo, explica o problema e recebe uma orientação inicial antes de seguir com o reparo." },
       { icon: Shield, question: "Qual a garantia dos serviços?", answer: "Todos os nossos reparos incluem garantia de 90 dias para peças e mão de obra. Trabalhamos apenas com componentes de qualidade." },
       { icon: CreditCard, question: "Aceitam quais formas de pagamento?", answer: "Aceitamos dinheiro, PIX, cartões de crédito e débito. Também parcelamos em até 3x sem juros." },
@@ -225,7 +225,7 @@ export const landingContent: Record<LandingVariant, LandingVariantContent> = {
           <span className="text-primary">Conserte com 90 dias de garantia.</span>
         </>
       ),
-      subtitle: "Orçamento grátis pelo WhatsApp, a maioria fica pronta em até 2 horas e você aprova o valor antes de começar",
+      subtitle: "Orçamento grátis pelo WhatsApp, reparo a partir de 60 minutos e você aprova o valor antes de começar",
       button: "Quero meu orçamento grátis",
       bullets: ["Resposta em até 5 minutos", "Garantia de 90 dias", "Busca e entrega grátis"],
     },

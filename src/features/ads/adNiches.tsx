@@ -39,7 +39,7 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
       ...base.hero,
       description: (
         <>
-          {strong("Conserto de celular em Guarulhos")} {preco}, com {strong("garantia de 90 dias")}. A maioria fica pronta em até 2 horas.
+          {strong("Conserto de celular em Guarulhos")} {preco}, com {strong("garantia de 90 dias")}. Reparo a partir de 60 minutos.
         </>
       ),
     },
@@ -57,11 +57,11 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
       highlight: "quebrou?",
       description: (
         <>
-          {strong("Troca de tela em Guarulhos")} {preco}, com {strong("garantia de 90 dias")}. A maioria fica pronta em até 2 horas.
+          {strong("Troca de tela em Guarulhos")} {preco}, com {strong("garantia de 90 dias")}. Reparo a partir de 60 minutos.
         </>
       ),
       features: [
-        { icon: Zap, text: "Maioria em até 2h" },
+        { icon: Zap, text: "A partir de 60 min" },
         { icon: Shield, text: "90 Dias Garantia" },
         { icon: Smartphone, text: "iPhone e Android" },
       ],
@@ -118,7 +118,7 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
       features: [
         { icon: BatteryCharging, text: "Bateria Nova" },
         { icon: Shield, text: "90 Dias Garantia" },
-        { icon: Zap, text: "Maioria em até 2h" },
+        { icon: Zap, text: "A partir de 60 min" },
       ],
       image: bateriaInchada,
       imageAlt: "Bateria de celular inchada para troca em Guarulhos",
@@ -171,7 +171,7 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
         </>
       ),
       features: [
-        { icon: Zap, text: "Maioria em até 2h" },
+        { icon: Zap, text: "A partir de 60 min" },
         { icon: Shield, text: "90 Dias Garantia" },
         { icon: Award, text: "Peças de Qualidade" },
       ],
@@ -191,7 +191,7 @@ export const adNiches: Record<AdNicheKey, AdNiche> = {
       {
         icon: Clock,
         question: "Quanto tempo demora o conserto do iPhone?",
-        answer: "A maioria dos reparos fica pronta em até 2 horas. Casos mais complexos podem levar até 24 horas. Sempre avisamos o prazo antes de começar.",
+        answer: "O reparo leva a partir de 60 minutos. Casos mais complexos podem levar até 24 horas. Sempre avisamos o prazo antes de começar.",
       },
       {
         icon: MessageCircle,
