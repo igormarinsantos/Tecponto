@@ -10,6 +10,7 @@ const Compre = lazy(() => import("@/pages/Compre"));
 const Garantia = lazy(() => import("@/pages/Garantia"));
 const FAQ = lazy(() => import("@/pages/FAQ"));
 const Contato = lazy(() => import("@/pages/Contato"));
+const Privacidade = lazy(() => import("@/pages/Privacidade"));
 const AdLanding = lazy(() => import("@/pages/AdLanding"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
@@ -25,6 +26,7 @@ const AppRoutes = () => (
       <Route path="/garantia" element={<Garantia />} />
       <Route path="/faq" element={<FAQ />} />
       <Route path="/contato" element={<Contato />} />
+      <Route path="/privacidade" element={<Privacidade />} />
       {/* Páginas de anúncio por nicho (lista em features/ads/adPages.ts) */}
       {adNicheKeys.map((niche) => (
         <Route key={niche} path={adPages[niche].path} element={<AdLanding niche={niche} />} />

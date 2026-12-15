@@ -25,7 +25,9 @@ type ChatMessage = {
 };
 
 const STORAGE_KEY = "tecponto_chat_state";
-const STORAGE_VERSION = 2;
+const STORAGE_VERSION = 3;
+// Mensagens fixas antes das perguntas: boas-vindas, pergunta inicial, escolha e introdução.
+const FIELDS_OFFSET = 4;
 const STORAGE_TTL = 30 * 60 * 1000;
 
 const initialOptions: Array<{ label: string; value: LandingVariant }> = [
@@ -97,6 +99,7 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
   const [values, setValues] = useState<QualificationValues>({});
   const [draft, setDraft] = useState("");
   const [needsClearerIntent, setNeedsClearerIntent] = useState(false);
+  const [started, setStarted] = useState(false);
   const [isTyping, setIsTyping] = useState(true);
   const [visibleMessageCount, setVisibleMessageCount] = useState(0);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
@@ -120,9 +123,17 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
       {
         id: "hello",
         from: "assistant",
-        text: "Oi, sou o Rodrigo, da TecPonto. O que você gostaria de resolver agora?",
+        text: "Oi, sou o Rodrigo, da TecPonto. Vou te fazer umas perguntas rápidas para já adiantar seu orçamento. Leva menos de 1 minuto.",
       },
     ];
+
+    if (!started) return chat;
+
+    chat.push({
+      id: "ask-intent",
+      from: "assistant",
+      text: "O que você gostaria de resolver agora?",
+    });
 
     if (!selectedVariant) {
       if (needsClearerIntent) {
@@ -192,7 +203,7 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
     }
 
     return chat;
-  }, [activeFields, currentField, needsClearerIntent, selectedVariant, values]);
+  }, [activeFields, currentField, needsClearerIntent, selectedVariant, started, values]);
 
   const nextMessage = messages[visibleMessageCount];
   const visibleMessages = messages.slice(0, visibleMessageCount);
@@ -201,6 +212,7 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
     ? initialOptions.map((option) => option.label)
     : currentField?.options ?? [];
   const expectsOption = optionLabels.length > 0;
+  const showStart = !started && canAnswer;
   const shouldUseOptionMenu = Boolean(selectedVariant && optionLabels.length > 4);
 
   useEffect(() => {
@@ -217,6 +229,7 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
           setSelectedVariant(parsed.selectedVariant ?? null);
           setValues(parsed.values ?? {});
           setNeedsClearerIntent(parsed.needsClearerIntent ?? false);
+          setStarted(parsed.started ?? false);
           setVisibleMessageCount(parsed.visibleMessageCount ?? 0);
           setDraft(parsed.draft ?? "");
           return;
@@ -233,6 +246,7 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
     setValues({});
     setDraft("");
     setNeedsClearerIntent(false);
+    setStarted(false);
     setVisibleMessageCount(0);
   }, [isOpen, variant]);
 
@@ -245,11 +259,12 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
       selectedVariant,
       values,
       needsClearerIntent,
+      started,
       visibleMessageCount,
       draft,
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(stateToSave));
-  }, [isOpen, selectedVariant, values, needsClearerIntent, visibleMessageCount, draft]);
+  }, [isOpen, selectedVariant, values, needsClearerIntent, started, visibleMessageCount, draft]);
 
   const resetChat = () => {
     localStorage.removeItem(STORAGE_KEY);
@@ -276,7 +291,7 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
           delete updated[lastField.id];
           return updated;
         });
-        setVisibleMessageCount(3 + fieldIndex * 2);
+        setVisibleMessageCount(FIELDS_OFFSET + fieldIndex * 2);
         return;
       }
     }
@@ -285,7 +300,7 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
       setSelectedVariant(null);
       setValues({});
       setNeedsClearerIntent(false);
-      setVisibleMessageCount(1);
+      setVisibleMessageCount(2);
       return;
     }
   };
@@ -299,7 +314,7 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
       activeFields.slice(fieldIndex).forEach((field) => delete updated[field.id]);
       return updated;
     });
-    setVisibleMessageCount(3 + fieldIndex * 2);
+    setVisibleMessageCount(FIELDS_OFFSET + fieldIndex * 2);
     setIsTyping(true);
   };
 
@@ -390,7 +405,7 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
       if (!detected) {
         setNeedsClearerIntent(true);
         setDraft("");
-        setVisibleMessageCount(0);
+        setVisibleMessageCount(1);
         return;
       }
 
@@ -425,7 +440,7 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 p-3 sm:p-6 md:p-10 backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 p-0 sm:p-6 sm:backdrop-blur-md md:p-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -437,7 +452,7 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
             aria-modal="true"
             aria-labelledby="whatsapp-chat-title"
             tabIndex={-1}
-            className="flex h-[min(650px,calc(100dvh-24px))] w-full max-w-[430px] flex-col overflow-hidden rounded-[1.5rem] bg-white shadow-2xl sm:h-[min(650px,calc(100dvh-64px))] sm:rounded-[2rem]"
+            className="flex h-[100dvh] w-full flex-col overflow-hidden bg-white shadow-2xl sm:h-[min(650px,calc(100dvh-64px))] sm:max-w-[430px] sm:rounded-[2rem]"
             initial={{ opacity: 0, scale: 0.94, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 24 }}
@@ -454,14 +469,14 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
                 <p className="text-[11px] font-black uppercase tracking-wide text-primary">
                   {isTyping
                     ? "Digitando..."
-                    : selectedVariant && activeFields.length
+                    : started && selectedVariant && activeFields.length
                       ? isComplete
                         ? "Informações prontas"
                         : `Etapa ${progressStep} de ${activeFields.length}`
                       : "Atendimento online"}
                 </p>
               </div>
-              {(selectedVariant || Object.keys(values).length > 0) && (
+              {started && (selectedVariant || Object.keys(values).length > 0) && (
                 <button
                   onClick={resetChat}
                   className="flex items-center gap-1 rounded-lg bg-white/5 p-1.5 text-[11px] font-bold uppercase tracking-wider text-white/80 transition-colors hover:bg-white/10 hover:text-white"
@@ -476,7 +491,7 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
               </button>
             </div>
 
-            {selectedVariant && activeFields.length > 0 && (
+            {started && selectedVariant && activeFields.length > 0 && (
               <div className="h-1 shrink-0 bg-[#364047]">
                 <motion.div
                   className="h-full bg-[#25D366]"
@@ -515,7 +530,25 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
                 {nextMessage?.from === "assistant" && isTyping && <TypingBubble />}
               </div>
 
-              {canAnswer && !isComplete && expectsOption && (
+              {showStart && (
+                <div className="shrink-0 border-t border-black/5 bg-[#f0f2f5] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+                  <button
+                    onClick={() => setStarted(true)}
+                    className="flex h-12 w-full items-center justify-center rounded-xl bg-[#25D366] text-sm font-black uppercase tracking-wide text-white shadow-lg shadow-green-500/20 transition-colors hover:bg-[#20BA5A]"
+                  >
+                    Vamos começar
+                  </button>
+                  <p className="mt-2 text-center text-[11px] leading-snug text-gray-500">
+                    Ao continuar, você concorda com a nossa{" "}
+                    <a href="/privacidade" target="_blank" rel="noopener noreferrer" className="font-semibold underline">
+                      Política de Privacidade
+                    </a>
+                    .
+                  </p>
+                </div>
+              )}
+
+              {started && canAnswer && !isComplete && expectsOption && (
                 <div className="shrink-0 border-t border-black/5 bg-[#f0f2f5] p-3">
                   <div className="flex items-center gap-2">
                     {canGoBack && (
@@ -559,7 +592,7 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
                 </div>
               )}
 
-              {canAnswer && !isComplete && !expectsOption && (
+              {started && canAnswer && !isComplete && !expectsOption && (
                 <div className="shrink-0 border-t border-black/5 bg-[#f0f2f5] p-3">
                   <div className="flex items-center gap-2">
                     {canGoBack && (

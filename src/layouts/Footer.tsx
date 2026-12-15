@@ -12,6 +12,7 @@ const mainLinks = [
   { label: "Garantia", path: "/garantia" },
   { label: "FAQ", path: "/faq" },
   { label: "Contato", path: "/contato" },
+  { label: "Privacidade", path: "/privacidade" },
 ];
 
 const Footer = () => {

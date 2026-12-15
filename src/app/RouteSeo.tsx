@@ -44,6 +44,11 @@ const seoByPath: Record<string, {
     description: "Fale com a TecPonto pelo WhatsApp para comprar, trocar ou reparar seu celular em Guarulhos.",
     keywords: "contato TecPonto, WhatsApp TecPonto, orcamento celular Guarulhos",
   },
+  "/privacidade": {
+    title: "Politica de Privacidade | TecPonto",
+    description: "Saiba quais dados a TecPonto usa no site e no atendimento pelo WhatsApp, e como pedir para ver ou apagar seus dados.",
+    keywords: "politica de privacidade TecPonto, LGPD TecPonto",
+  },
 };
 
 const ensureMeta = (name: string) => {
