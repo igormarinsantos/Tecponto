@@ -12,7 +12,7 @@ import OfferSection from "@/sections/landing/OfferSection";
 import WhatsAppButton from "@/features/whatsapp/WhatsAppButton";
 import { adNiches } from "@/features/ads/adNiches";
 import type { AdNicheKey } from "@/features/ads/adPages";
-import { STORE_MAPS_URL, STORE_STREET } from "@/constants/links";
+import Footer from "@/layouts/Footer";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { openLandingQualification } from "@/features/whatsapp/landingQualification";
 import { cta } from "@/features/whatsapp/ctaMessages";
@@ -52,12 +52,7 @@ const AdLanding = ({ niche }: { niche: AdNicheKey }) => {
       <FAQSection variant="repare" items={config.faq} />
       <FinalCTASection variant="repare" content={config.finalCta} />
 
-      <footer className="border-t border-border bg-background pb-28 pt-6 text-center text-xs text-muted-foreground md:pb-8">
-        <a href={STORE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-primary">
-          {STORE_STREET}
-        </a>
-        <p className="mt-1">© {new Date().getFullYear()} TecPonto</p>
-      </footer>
+      <Footer adPage />
 
       <OfferSection />
     </div>

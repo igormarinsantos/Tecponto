@@ -4,6 +4,8 @@ import logo from "@/assets/brand/logo-horizontal.png";
 import { SHOPEE_STORE_URL } from "@/constants/links";
 import { cta } from "@/features/whatsapp/ctaMessages";
 import { siteWhatsAppLink } from "@/features/whatsapp/directWhatsApp";
+import { openLandingQualification } from "@/features/whatsapp/landingQualification";
+import { STORE_MAPS_URL, STORE_STREET } from "@/constants/links";
 
 const mainLinks = [
   { label: "Compre", path: SHOPEE_STORE_URL, external: true },
@@ -15,7 +17,42 @@ const mainLinks = [
   { label: "Privacidade", path: "/privacidade" },
 ];
 
-const Footer = () => {
+// adPage: versão das páginas de anúncio. Mesmo visual, mas sem links que levam a pessoa
+// para outras páginas: só WhatsApp (direto, com o anúncio na mensagem), endereço e privacidade.
+const Footer = ({ adPage = false }: { adPage?: boolean }) => {
+  const watermark = (
+    <img src={logo} alt="TecPonto" className="w-full max-w-[1200px] h-auto object-contain py-4" />
+  );
+
+  if (adPage) {
+    return (
+      <footer className="bg-background pb-28 pt-12 md:pb-16 md:pt-16">
+        <div className="container mx-auto px-4 max-w-[1360px]">
+          <div className="flex flex-col items-start justify-between gap-6 pb-10 text-sm text-muted-foreground md:flex-row md:items-center">
+            <button
+              type="button"
+              onClick={() => openLandingQualification(cta.rodape)}
+              className="flex items-center gap-2 transition-colors hover:text-foreground"
+            >
+              <MessageCircle className="h-4 w-4 text-[#25D366]" />
+              <span className="font-semibold">Falar no WhatsApp</span>
+            </button>
+            <a href={STORE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="font-semibold transition-colors hover:text-foreground">
+              {STORE_STREET}
+            </a>
+            <div className="flex items-center gap-6">
+              <a href="/privacidade" target="_blank" rel="noopener noreferrer" className="font-semibold transition-colors hover:text-foreground">
+                Privacidade
+              </a>
+              <span>© {new Date().getFullYear()} TecPonto</span>
+            </div>
+          </div>
+          <div className="pt-4 flex justify-center items-center opacity-[0.06] select-none">{watermark}</div>
+        </div>
+      </footer>
+    );
+  }
+
   return (
     <footer className="bg-background py-12 md:py-16">
       <div className="container mx-auto px-4 max-w-[1360px]">
@@ -86,11 +123,7 @@ const Footer = () => {
             to="/"
             className="w-full flex justify-center opacity-[0.06] hover:opacity-[0.12] transition-opacity duration-500 select-none"
           >
-            <img
-              src={logo}
-              alt="TecPonto"
-              className="w-full max-w-[1200px] h-auto object-contain py-4"
-            />
+            {watermark}
           </NavLink>
         </div>
       </div>

@@ -353,8 +353,9 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
   useEffect(() => {
     if (!isOpen) return;
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    // Só trava a rolagem no celular, onde o chat ocupa a tela toda. No PC a página continua usável.
     const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    if (!window.matchMedia("(min-width: 640px)").matches) document.body.style.overflow = "hidden";
 
     const focusTimer = window.setTimeout(() => modalRef.current?.focus(), 50);
     const onKeyDown = (event: KeyboardEvent) => {
@@ -440,7 +441,7 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 p-0 sm:p-6 sm:backdrop-blur-md md:p-10"
+          className="fixed inset-0 z-[100] flex items-end justify-end bg-black/45 sm:pointer-events-none sm:bg-transparent sm:pb-[calc(var(--wa-button-bottom,2.25rem)+5rem)] sm:pr-6 md:pr-9"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -452,10 +453,10 @@ const WhatsAppQualificationModal = ({ isOpen, onClose, variant, cta: ctaContext 
             aria-modal="true"
             aria-labelledby="whatsapp-chat-title"
             tabIndex={-1}
-            className="flex h-[100dvh] w-full flex-col overflow-hidden bg-white shadow-2xl sm:h-[min(650px,calc(100dvh-64px))] sm:max-w-[430px] sm:rounded-[2rem]"
-            initial={{ opacity: 0, scale: 0.94, y: 24 }}
+            className="flex h-[100dvh] w-full origin-bottom-right flex-col overflow-hidden bg-white shadow-2xl sm:pointer-events-auto sm:h-[min(620px,calc(100dvh-var(--wa-button-bottom,2.25rem)-6.5rem))] sm:max-w-[400px] sm:rounded-[1.5rem] sm:border sm:border-black/5"
+            initial={{ opacity: 0, scale: 0.9, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 24 }}
+            exit={{ opacity: 0, scale: 0.9, y: 16 }}
             transition={{ duration: 0.2 }}
             onMouseDown={(event) => event.stopPropagation()}
           >

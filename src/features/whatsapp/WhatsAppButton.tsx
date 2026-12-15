@@ -26,6 +26,12 @@ const WhatsAppButton = ({ variant, direct }: WhatsAppButtonProps) => {
   const lastScrollY = useRef(0);
   const animationFrame = useRef<number | null>(null);
   const shouldAvoidOfferBanner = Boolean(variant && variant !== "troque");
+  const buttonBottom = shouldAvoidOfferBanner && offerVisible ? "7.5rem" : "2.25rem";
+
+  // No PC o chat abre logo acima deste botão: avisa a altura onde ele está.
+  useEffect(() => {
+    document.documentElement.style.setProperty("--wa-button-bottom", buttonBottom);
+  }, [buttonBottom]);
 
   useEffect(() => {
     const openQualification = (event: Event) => {
@@ -85,7 +91,7 @@ const WhatsAppButton = ({ variant, direct }: WhatsAppButtonProps) => {
         transition={{ duration: 0.25, delay: isOpen ? 0 : 1 }}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.94 }}
-        style={{ bottom: shouldAvoidOfferBanner && offerVisible ? "7.5rem" : "2.25rem" }}
+        style={{ bottom: buttonBottom }}
         className="fixed right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-strong transition-all duration-300 hover:bg-[#20BA5A] md:right-9 md:h-16 md:w-16 group"
         aria-label="Abrir conversa no WhatsApp"
       >
