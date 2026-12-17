@@ -5,7 +5,7 @@ import { SHOPEE_STORE_URL } from "@/constants/links";
 import { cta } from "@/features/whatsapp/ctaMessages";
 import { siteWhatsAppLink } from "@/features/whatsapp/directWhatsApp";
 import { openLandingQualification } from "@/features/whatsapp/landingQualification";
-import { STORE_MAPS_URL, STORE_STREET } from "@/constants/links";
+import { STORE_CNPJ, STORE_MAPS_URL, STORE_STREET } from "@/constants/links";
 
 const mainLinks = [
   { label: "Compre", path: SHOPEE_STORE_URL, external: true },
@@ -44,7 +44,7 @@ const Footer = ({ adPage = false }: { adPage?: boolean }) => {
               <a href="/privacidade" target="_blank" rel="noopener noreferrer" className="font-semibold transition-colors hover:text-foreground">
                 Privacidade
               </a>
-              <span>© {new Date().getFullYear()} TecPonto</span>
+              <span>© {new Date().getFullYear()} TecPonto · CNPJ {STORE_CNPJ}</span>
             </div>
           </div>
           <div className="pt-4 flex justify-center items-center opacity-[0.06] select-none">{watermark}</div>
@@ -116,6 +116,10 @@ const Footer = ({ adPage = false }: { adPage?: boolean }) => {
             </a>
           </div>
         </div>
+
+        <p className="text-xs text-muted-foreground">
+          © {new Date().getFullYear()} TecPonto · CNPJ {STORE_CNPJ} · {STORE_STREET}
+        </p>
 
         {/* Bottom row: Large full width logo as watermark */}
         <div className="pt-4 flex justify-center items-center">

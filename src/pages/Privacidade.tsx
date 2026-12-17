@@ -1,12 +1,12 @@
 import { Clock3 } from "lucide-react";
 import WhatsAppButton from "@/features/whatsapp/WhatsAppButton";
 import Footer from "@/layouts/Footer";
-import { STORE_ADDRESS } from "@/constants/links";
+import { STORE_ADDRESS, STORE_CNPJ } from "@/constants/links";
 
 const sections = [
   {
     title: "Quem somos",
-    content: `A TecPonto é uma assistência técnica de celulares localizada em ${STORE_ADDRESS}. Esta política explica quais dados usamos quando você navega no site ou fala com a gente.`,
+    content: `A TecPonto é uma assistência técnica de celulares, inscrita no CNPJ ${STORE_CNPJ}, localizada em ${STORE_ADDRESS}. Esta política explica quais dados usamos quando você navega no site ou fala com a gente.`,
   },
   {
     title: "Dados que você informa",
