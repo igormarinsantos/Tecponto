@@ -92,5 +92,6 @@ export const cta = {
   // Links diretos
   rodape: { id: "rodape", mensagem: "Quero falar com a TecPonto." },
   faq: { id: "faq", mensagem: "Tenho uma dúvida que não encontrei no FAQ do site." },
+  erro: { id: "pagina-erro", mensagem: "Tive um problema no site e quero falar com a TecPonto." },
   garantiaPagina: { id: "pagina-garantia", mensagem: "Preciso de ajuda com a garantia do meu aparelho." },
 } satisfies Record<string, CtaContext | ((...args: never[]) => CtaContext)>;

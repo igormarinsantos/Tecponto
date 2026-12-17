@@ -1,4 +1,5 @@
-import { ArrowDown, Instagram, MapPin, MessageCircle, Navigation } from "lucide-react";
+import { ArrowDown, Instagram, MapPin, Navigation } from "lucide-react";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
 import WhatsAppButton from "@/features/whatsapp/WhatsAppButton";
 import WhatsAppChatSection from "@/features/whatsapp/WhatsAppChatSection";
@@ -29,7 +30,7 @@ const Contato = () => {
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button onClick={() => openLandingQualification(cta.contatoTopo)} size="lg" className="h-14 rounded-lg px-7 font-bold uppercase">
-              <MessageCircle className="mr-2 h-5 w-5" />
+              <WhatsAppIcon className="mr-2 h-5 w-5" />
               Iniciar atendimento
             </Button>
             <Button onClick={scrollToLocation} size="lg" variant="outline" className="h-14 rounded-lg px-7 font-bold uppercase">
@@ -49,7 +50,7 @@ const Contato = () => {
             className="flex items-center gap-4 rounded-lg border border-border bg-background p-4 text-left transition-colors hover:border-primary/40"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#25D366]/10 text-[#1EAF54]">
-              <MessageCircle className="h-5 w-5" />
+              <WhatsAppIcon className="h-5 w-5" />
             </span>
             <span className="min-w-0">
               <span className="block text-sm font-bold text-foreground">WhatsApp</span>

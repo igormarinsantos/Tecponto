@@ -5,11 +5,11 @@ import {
   Clock3,
   FileCheck2,
   FileText,
-  MessageCircle,
   ShieldCheck,
   Smartphone,
   XCircle,
 } from "lucide-react";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
 import WhatsAppButton from "@/features/whatsapp/WhatsAppButton";
 import Footer from "@/layouts/Footer";
@@ -28,7 +28,7 @@ const summaryItems = [
     description: "Toda solicitação passa por uma avaliação para confirmar a origem do problema.",
   },
   {
-    icon: MessageCircle,
+    icon: WhatsAppIcon,
     title: "Início pelo WhatsApp",
     description: "Envie os dados do aparelho e explique o ocorrido antes de levar o dispositivo.",
   },
@@ -233,7 +233,7 @@ const Garantia = () => {
           </div>
           <Button asChild size="lg" className="mx-auto h-14 rounded-lg px-7 font-bold uppercase lg:mx-0">
             <a {...warrantyWhatsAppLink} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="mr-2 h-5 w-5" />
+              <WhatsAppIcon className="mr-2 h-5 w-5" />
               Acionar garantia
               <ArrowRight className="ml-2 h-4 w-4" />
             </a>

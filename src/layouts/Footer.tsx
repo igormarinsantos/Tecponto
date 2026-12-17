@@ -1,4 +1,5 @@
-import { ExternalLink, Instagram, MessageCircle } from "lucide-react";
+import { ExternalLink, Instagram } from "lucide-react";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { NavLink } from "react-router-dom";
 import logo from "@/assets/brand/logo-horizontal.png";
 import { SHOPEE_STORE_URL } from "@/constants/links";
@@ -34,7 +35,7 @@ const Footer = ({ adPage = false }: { adPage?: boolean }) => {
               onClick={() => openLandingQualification(cta.rodape)}
               className="flex items-center gap-2 transition-colors hover:text-foreground"
             >
-              <MessageCircle className="h-4 w-4 text-[#25D366]" />
+              <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
               <span className="font-semibold">Falar no WhatsApp</span>
             </button>
             <a href={STORE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="font-semibold transition-colors hover:text-foreground">
@@ -93,7 +94,7 @@ const Footer = ({ adPage = false }: { adPage?: boolean }) => {
               rel="noopener noreferrer"
               className="flex items-center gap-2 hover:text-foreground transition-colors"
             >
-              <MessageCircle className="h-4 w-4 text-[#25D366]" />
+              <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
               <span className="font-semibold">WhatsApp</span>
             </a>
             <a

@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { adPages } from "@/features/ads/adPages";
 import { trackPageView } from "@/lib/tracking";
 
-const seoByPath: Record<string, {
+export const seoByPath: Record<string, {
   title: string;
   description: string;
   keywords: string;
@@ -66,11 +66,18 @@ const adSeoByPath = Object.fromEntries(
   Object.values(adPages).map(({ path, title, description }) => [path, { title, description, keywords: "", noindex: true }]),
 );
 
+export const isKnownPath = (pathname: string) => {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return path in seoByPath || path in adSeoByPath;
+};
+
+const notFoundSeo = { title: "Página não encontrada | TecPonto", description: "", keywords: "", noindex: true };
+
 const RouteSeo = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const seo = seoByPath[pathname] ?? adSeoByPath[pathname] ?? seoByPath["/"];
+    const seo = seoByPath[pathname] ?? adSeoByPath[pathname] ?? notFoundSeo;
     document.title = seo.title;
     trackPageView(seo.title);
     ensureMeta("description").content = seo.description;

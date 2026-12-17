@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { PointerEvent } from "react";
 import { NavLink } from "react-router-dom";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
-import { ArrowRight, CheckCircle2, RefreshCw, ShieldCheck, ShoppingBag, Smartphone, Star, Wrench, Zap } from "lucide-react";
+import { ArrowRight, CheckCircle2, RefreshCw, ShieldCheck, ShoppingBag, Star, Wrench, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Footer from "@/layouts/Footer";
 import WhatsAppButton from "@/features/whatsapp/WhatsAppButton";
@@ -20,7 +20,7 @@ import customer1 from "@/assets/people/customer-1.webp";
 import customer2 from "@/assets/people/customer-2.webp";
 import customer3 from "@/assets/people/customer-3.webp";
 import customer4 from "@/assets/people/customer-4.webp";
-import whatsappLogo from "@/assets/icons/whatsapp-logo.svg";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { SHOPEE_STORE_URL } from "@/constants/links";
 
 const modalities = [
@@ -255,7 +255,7 @@ const Home = () => {
                     size="lg"
                     className="h-[52px] w-full rounded-xl bg-white px-5 text-sm font-black uppercase text-[#25292D] transition-all hover:-translate-y-0.5 hover:bg-white/95 sm:h-14 sm:w-auto sm:px-7 sm:text-base"
                   >
-                    <img src={whatsappLogo} alt="" className="mr-2 h-5 w-5" />
+                    <WhatsAppIcon className="mr-2 h-5 w-5" />
                     {currentHeroMode.cta}
                   </Button>
                 )}
@@ -422,8 +422,8 @@ const Home = () => {
               </div>
               <Button asChild size="lg" className="w-full rounded-full px-8 py-6 font-bold uppercase md:w-auto">
                 <NavLink to="/repare">
+                  <WhatsAppIcon className="mr-2 h-5 w-5" />
                   Falar com a TecPonto
-                  <Smartphone className="ml-2 h-4 w-4" />
                 </NavLink>
               </Button>
             </div>

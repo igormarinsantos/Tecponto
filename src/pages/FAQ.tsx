@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
-import { ArrowRight, MessageCircle, RefreshCw, Search, ShoppingBag, Wrench } from "lucide-react";
+import { ArrowRight, RefreshCw, Search, ShoppingBag, Wrench } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
 import WhatsAppButton from "@/features/whatsapp/WhatsAppButton";
 import { cta } from "@/features/whatsapp/ctaMessages";
@@ -186,7 +187,7 @@ const FAQ = () => {
           </div>
           <Button asChild size="lg" className="h-14 shrink-0 rounded-lg px-7 font-bold uppercase">
             <a {...siteWhatsAppLink(cta.faq)} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="mr-2 h-5 w-5" />
+              <WhatsAppIcon className="mr-2 h-5 w-5" />
               Chamar no WhatsApp
               <ArrowRight className="ml-2 h-4 w-4" />
             </a>

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { CheckCheck, Send } from "lucide-react";
+import { CheckCheck } from "lucide-react";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import WhatsAppQualificationModal from "@/features/whatsapp/WhatsAppQualificationModal";
 import { cta } from "@/features/whatsapp/ctaMessages";
 import whatsappAssistant from "@/assets/people/whatsapp-assistant.png";
@@ -85,8 +86,8 @@ const WhatsAppChatSection = ({ variant }: WhatsAppChatSectionProps) => {
                   onClick={() => setIsOpen(true)}
                   className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] text-sm font-black uppercase tracking-wide text-white shadow-lg shadow-green-500/20 transition-colors hover:bg-[#20BA5A]"
                 >
+                  <WhatsAppIcon className="h-5 w-5" />
                   {content.button}
-                  <Send className="h-4 w-4" />
                 </button>
               </div>
             </div>

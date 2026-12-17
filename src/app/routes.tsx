@@ -12,7 +12,7 @@ const FAQ = lazy(() => import("@/pages/FAQ"));
 const Contato = lazy(() => import("@/pages/Contato"));
 const Privacidade = lazy(() => import("@/pages/Privacidade"));
 const AdLanding = lazy(() => import("@/pages/AdLanding"));
-const NotFound = lazy(() => import("@/pages/NotFound"));
+const ErrorPage = lazy(() => import("@/pages/ErrorPage"));
 
 const adNicheKeys = Object.keys(adPages) as AdNicheKey[];
 
@@ -31,7 +31,7 @@ const AppRoutes = () => (
       {adNicheKeys.map((niche) => (
         <Route key={niche} path={adPages[niche].path} element={<AdLanding niche={niche} />} />
       ))}
-      <Route path="*" element={<NotFound />} />
+      <Route path="*" element={<ErrorPage kind="404" />} />
     </Routes>
   </Suspense>
 );
